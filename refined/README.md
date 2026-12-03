@@ -1,6 +1,6 @@
 # Refined Works
 
-`projects.json` contains five selections: the refined 30 Days website, isabel.fm (Day 2), the art-class essay (Day 19), the photo quilt (Day 16), and one unselected space. Selection IDs follow this display order. Add only Isabel’s chosen projects and actual refinement notes.
+`projects.json` contains five selections: the refined 30 Days website, isabel.fm (Day 2), the art-class essay (Day 19), the photo quilt (Day 16), and Silicon as Art (Day 25). Selection IDs follow this display order. Add only Isabel’s chosen projects and actual refinement notes.
 
 | Field | Value |
 | --- | --- |

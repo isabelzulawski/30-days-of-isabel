@@ -78,15 +78,26 @@
   },
   {
     "id": "selection-05",
-    "title": null,
-    "originalDay": null,
-    "description": null,
-    "thumbnail": null,
-    "thumbnailAlt": null,
-    "experience": null,
+    "title": "Silicon as Art",
+    "originalDay": 25,
+    "description": "Circuit photographs explored through their colors, patterns, and extracted palettes.",
+    "thumbnail": "refined/silicon-as-art/preview.jpg",
+    "thumbnailAlt": "A circuit photograph in the dark viewer with six extracted color swatches",
+    "experience": "refined/silicon-as-art/",
     "embed": false,
-    "media": [],
-    "changes": null,
-    "source": null
+    "media": [
+      {
+        "type": "image",
+        "src": "refined/silicon-as-art/preview.jpg",
+        "alt": "Fairchild 54LS20 photograph with its automatically extracted palette and Zeptobars source link",
+        "caption": "The refined viewer adds colors sampled from the photograph. Photography: Zeptobars."
+      }
+    ],
+    "changes": [
+      "I preserved the original dark gallery, typography, Gallery/Index layouts, all 70 photographs, and their Zeptobars source attribution. The original Day 25 remains unchanged.",
+      "Each photograph now has six representative colors extracted from its pixels in the browser. Sampling a small canvas and caching palettes on first viewing keeps the feature lightweight without external services or hardcoded palettes.",
+      "The enlarged viewer includes hex-labeled swatches with click-to-copy and a subtle confirmation. The viewer spacing adapts for mobile, and rapid navigation cannot display another photograph’s palette."
+    ],
+    "source": "https://github.com/isabelzulawski/30-days-of-isabel/tree/main/refined/silicon-as-art"
   }
 ]

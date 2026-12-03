@@ -6,7 +6,7 @@
  const safeURL=value=>{if(!value)return null;try{const u=new URL(value,root);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}};
  const link=(text,url)=>{const a=el('a',text);a.href=url;return a};
  try{
-  const response=await fetch('projects.json?v=five-selections-1');if(!response.ok)throw Error('projects unavailable');
+  const response=await fetch('projects.json?v=silicon-palettes-1');if(!response.ok)throw Error('projects unavailable');
   const projects=await response.json();
   if(!document.body.hasAttribute('data-detail')){
    const selected=projects.filter(p=>p.title).length;const note=document.querySelector('.introduction .quiet');if(note&&selected)note.textContent=(selected===1?'One refined project so far.':selected+' refined projects so far.')+' The original thirty days are all still here.';

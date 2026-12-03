@@ -47,7 +47,7 @@ All 30 entries and preview images have been preserved. The original project file
 
 ## Refined Works
 
-The five selections are: **30 days of isabel** (the refined website itself), **isabel.fm** (Day 2), **Why Would You Take an Art Class?** (Day 19), **a day in pieces** (Day 16), and one unselected space. The original thirty-day experience remains accessible.
+The five selections are: **30 days of isabel** (the refined website itself), **isabel.fm** (Day 2), **Why Would You Take an Art Class?** (Day 19), **a day in pieces** (Day 16), and **Silicon as Art** (Day 25). The original thirty-day experience remains accessible.
 
 Edit `refined/projects.json` to fill a slot. Both `refined/index.html` and `refined/project.html?project=selection-01` use the same data and renderer. Each detail page supports the project title, original day, short description, experience/demo, images/videos with captions, changes, original-experiment link, and source-code link. Empty values render clearly labeled placeholders rather than broken links. See `refined/README.md` for the field reference.
 
@@ -93,3 +93,9 @@ The page supports reduced motion and needs no browser storage or external servic
 - Pause/play and 0.25×–2× speed control both reshaping and photo exchange timing. Space toggles playback; arrows choose a tile and Enter opens it. Reduced-motion users start paused. All 58 photographs remain available in the viewer.
 
 Run `node --test refined/photo-quilt/*.test.mjs` for hover/crossfade protection, press identity, clock pause/resume, navigation wraparound, and preservation of all 58 photo identities. Run `node scripts/check-portfolio.cjs` and `node scripts/check-refined.cjs` for portfolio routes and Refined Works checks.
+
+### Refined Day 25: Silicon as Art
+
+`refined/silicon-as-art/` is selection 05. The original `day-25-art-of-engineering/` and all 70 photographs/Zeptobars source links remain unchanged. The new viewer extracts six representative colors from a small canvas only when an image is opened, caches the result, and offers hex-code copying with confirmation. No API, library, browser storage, or build is required.
+
+Run `node --test refined/silicon-as-art/palette.test.mjs` for pixel-derived palette, transparency, determinism, accent-color and cache/retry checks. See the project README for the method and limitations.

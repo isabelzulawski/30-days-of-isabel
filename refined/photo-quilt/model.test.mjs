@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {QuiltClock,protect,release,visiblePhoto,exchange,neighbor} from './model.mjs';
+const cell=id=>({photo:{id},old:null,start:0,frozenAt:null});
+test('hover blocks exchanges and freezes an in-flight crossfade',()=>{const a=cell(1),b=cell(2);exchange(a,b,100);protect(a,400);assert.equal(visiblePhoto(a,2000).id,1);assert.equal(exchange(a,cell(3),2000),false);release(a,2000);assert.equal(a.start,1700);assert.equal(visiblePhoto(a,2100).id,1);assert.equal(visiblePhoto(a,2500).id,2);});
+test('press identity survives subsequent exchanges and rapid navigation',()=>{const a=cell(1),b=cell(2);protect(a,0);const pressed=visiblePhoto(a,0);for(let i=0;i<100;i++)exchange(a,b,i*100);assert.equal(pressed.id,1);assert.equal(a.photo.id,1);assert.equal(neighbor(0,-1,58),57);assert.equal(neighbor(57,1,58),0);});
+test('modal, pause and resume preserve scene time without catch-up',()=>{const c=new QuiltClock();c.tick(0);c.tick(40);assert.equal(c.time,40);c.open=true;c.tick(100);c.tick(160);assert.equal(c.time,40);c.open=false;c.playing=false;c.tick(200);assert.equal(c.time,40);c.playing=true;c.speed=2;c.tick(220);assert.equal(c.time,80);});
+test('all 58 identities survive repeated neighbor exchanges',()=>{const cells=Array.from({length:58},(_,i)=>cell(i));for(let i=0;i<1000;i++){const a=cells[i%58],b=cells[(i+1)%58];a.old=null;b.old=null;exchange(a,b,i*2000);}assert.deepEqual(cells.map(c=>c.photo.id).sort((a,b)=>a-b),Array.from({length:58},(_,i)=>i));});
+test('reduced motion starts paused',()=>assert.equal(new QuiltClock(true).playing,false));

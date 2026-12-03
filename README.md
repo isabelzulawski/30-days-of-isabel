@@ -83,3 +83,13 @@ Run `node --test refined/isabel-fm/player.test.mjs` for the audio/authentication
 3. **Ending:** longer pauses, stronger typography, the returning childhood photograph, and a fine underline on the final sentence.
 
 The page supports reduced motion and needs no browser storage or external services. It is listed as selection 02 in Refined Works.
+
+### Refined Day 16: a day in pieces
+
+`refined/photo-quilt/` is selection 03 in Refined Works. The original `day-16-photo-collage/` and its 58 photographs are unchanged. The refined version loads that same local manifest and photo collection. No build, remote hosting, or browser storage is required.
+
+- Hovering protects a tile from exchanges and freezes its fade; a cream outline marks the target. Identity is latched on pointerdown for mouse/touch. During a crossfade the more visible photograph is selected. A cancelled press or drag does not open the viewer.
+- The full-photo dialog freezes scene time, provides previous/next buttons and left/right keyboard navigation, and restores the same collage without reshuffling. Loading results are versioned so rapid navigation cannot show an older request.
+- Pause/play and 0.25×–2× speed control both reshaping and photo exchange timing. Space toggles playback; arrows choose a tile and Enter opens it. Reduced-motion users start paused. All 58 photographs remain available in the viewer.
+
+Run `node --test refined/photo-quilt/*.test.mjs` for hover/crossfade protection, press identity, clock pause/resume, navigation wraparound, and preservation of all 58 photo identities. Run `node scripts/check-portfolio.cjs` and `node scripts/check-refined.cjs` for portfolio routes and Refined Works checks.

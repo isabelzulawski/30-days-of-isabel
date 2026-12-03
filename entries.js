@@ -251,11 +251,12 @@ window.ISABEL_ENTRIES = {
     "imagePath": "entries/day-29-knicks.png"
   },
   "30": {
-    "title": "fish pond",
-    "work": "an interactive koi pond made in touchdesigner, where fish respond to movement",
-    "process": "combining water ripples with fish that turn away from disturbances and gradually return to calm",
-    "inspiration": "koi ponds and the way water and fish respond to their surroundings",
+    "title": "water ripples",
+    "work": "a moving water study made in touchdesigner",
+    "process": "exploring water textures, ripples, and the changing patterns on the surface",
+    "inspiration": "the movement and texture of water",
     "link": "day-30-fish-pond/",
-    "imagePath": "entries/day-30-fish-pond.png"
+    "imagePath": "entries/day-30-water-ripples.jpg",
+    "videoLink": "day-30-fish-pond/"
   }
 };

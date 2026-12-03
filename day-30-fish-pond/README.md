@@ -1,0 +1,5 @@
+# Day 30 — water ripples
+
+The public page documents a moving water study in TouchDesigner, without fish. `water-ripples.mp4` is a browser-compatible H.264 version of Isabel’s supplied “Screen Recording 2026-12-03 at 11.49.21 AM.mov”; audio is removed. The full recording is retained in the web video, at 900 pixels wide and 30 fps. `entries/day-30-water-ripples.jpg` is a still from that recording.
+
+The legacy directory name is kept so existing links continue to work. The older `fish-pond.toe` remains in the repository as historical source only and is no longer offered as the current project download. This page presents a recording, not a live browser simulation.

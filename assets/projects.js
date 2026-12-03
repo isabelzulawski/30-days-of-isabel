@@ -175,7 +175,7 @@ window.ISABEL_PROJECTS = [
   },
   {
     "day": 30,
-    "title": "fish pond",
+    "title": "water ripples",
     "path": "day-30-fish-pond/",
     "source": "day-30-fish-pond/"
   }

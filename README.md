@@ -57,7 +57,7 @@ Edit `refined/projects.json` to fill a slot. Both `refined/index.html` and `refi
 - **Sound Lab:** the working interface is bundled locally; physical sound experiments need the original speaker setup. The original sound-generation controls are unchanged.
 - **VLSI / NDA:** Day 21 intentionally shows only “VLSI circuit design: consult isabel for more info.” No confidential circuit designs or screenshots are included.
 - **MSG:** interactive ticket landscape in `day-29-knicks/index.html`; screen recording in `day-29-knicks/watch.html` and `video.mp4`. The separate mini MSG print study remains in `day-27-msg/`.
-- **Fish pond:** the preview and latest `.toe` project are included. Running the native project requires TouchDesigner and the original image-asset/webcam setup. No pond video has been added, as requested.
+- **Day 30 — water ripples:** the final entry uses the supplied December 3 screen recording of water without fish. A browser-compatible, silent MP4 and a matching preview are included. The page documents the water study, not fish behavior, and no longer links the older native download. The existing `day-30-fish-pond/` directory/URL is retained for link compatibility; its older `.toe` file remains an unlinked historical source, not the source of this updated recording.
 - Some experiments use web APIs (for example Spotify) or optional Google Fonts. Their original offline/demo behavior is preserved; the main portfolio and handwritten font are served locally.
 
 ## Validation

@@ -18,6 +18,6 @@ const flatten=node=>[node,...node.children.flatMap(flatten)];
  tree=flatten(await render([{...fixture,experience:'javascript:alert(1)',source:'javascript:alert(1)',media:[]}],'project=selection-01'));
  assert(!tree.some(n=>n.tagName==='iframe'||n.href?.startsWith('javascript:')));
  tree=flatten(await render(projects,'project=missing'));assert(tree.some(n=>n.textContent==='This project could not be found.'));
- tree=flatten(await render(projects,'',false));assert.equal(tree.filter(n=>n.className==='selection').length,6);
+ tree=flatten(await render(projects,'',false));assert.equal(tree.filter(n=>n.className==='selection').length,5);
  console.log('PASS: refined listing, placeholders, populated demo/media/notes/original/source links, unsafe URLs, and unknown project.');
 })().catch(e=>{console.error(e);process.exitCode=1});

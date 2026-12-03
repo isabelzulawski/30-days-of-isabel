@@ -35,8 +35,8 @@ for(const p of walk('')){
 for(const p of ['assets/portfolio.js','assets/project-navigation.js','assets/projects.js','refined/refined.js'])new vm.Script(read(p),{filename:p});
 const main=read('assets/portfolio.js');assert(!/localStorage|indexedDB|storePhoto|openDay\(i,edit|#editor|#export|#backup/.test(main),'Portfolio must not depend on browser-saved content');
 const html=read('index.html');assert(!/id="(?:edit|editor|import|export|backup|about)"/.test(html));assert(html.includes('refined/'));
-const refined=JSON.parse(read('refined/projects.json'));assert.equal(refined.length,6);assert.equal(new Set(refined.map(p=>p.id)).size,6);
+const refined=JSON.parse(read('refined/projects.json'));assert.equal(refined.length,5);assert.equal(new Set(refined.map(p=>p.id)).size,5);
 for(const p of refined){assert(p.id);assert(p.originalDay===null||(Number.isInteger(p.originalDay)&&p.originalDay>=1&&p.originalDay<=30));for(const field of ['title','description','experience','changes','source'])assert(field in p);assert(Array.isArray(p.media));}
 const photos=JSON.parse(read('day-16-photo-collage/quilt.json'));assert.equal(photos.length,58);for(const p of photos){resolve('day-16-photo-collage/index.html',p.src);resolve('day-16-photo-collage/index.html',p.full)}
 assert(fs.existsSync(path.join(root,'.nojekyll')));
-console.log(`PASS: 30 entries, 30 previews, local day routes, ${documents} HTML documents and their assets, six refined slots, 58 local photos, JavaScript syntax, and no portfolio storage dependency.`);
+console.log(`PASS: 30 entries, 30 previews, local day routes, ${documents} HTML documents and their assets, five refined slots, 58 local photos, JavaScript syntax, and no portfolio storage dependency.`);

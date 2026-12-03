@@ -32,7 +32,7 @@ Open http://localhost:8000. Serve this directory itself, or mount it under any s
 | `assets/`, `fonts/` | Original hand-drawn artwork and Isabel’s handwriting font |
 | `day-*/` | Original individual projects, their source, and documentation |
 | `sound-lab/` | Working sound controls linked from Day 17 |
-| `refined/` | Six selection slots and one reusable project-detail template |
+| `refined/` | Five selection slots and one reusable project-detail template |
 | `scripts/check-portfolio.cjs` | Dependency-free checks of routes, assets, content, previews, syntax, and data |
 
 Folder names sometimes retain an earlier assignment number. **`entries.js` and `assets/projects.js` are authoritative for the current day order**, especially Day 22 (tea), Day 26 (mini MSG), Day 28 (light garden), and Day 29 (Knicks).
@@ -47,7 +47,7 @@ All 30 entries and preview images have been preserved. The original project file
 
 ## Refined Works
 
-The first selection is **isabel.fm**, a separate refinement of Day 2 with a pink miniature stereo, selectable Spotify playlist stations, and an original procedural-audio demo. Its source and setup notes are in `refined/isabel-fm/`. Five slots remain explicitly unselected, without invented project descriptions. The original thirty-day experience remains separate and accessible.
+The five selections are: **30 days of isabel** (the refined website itself), **isabel.fm** (Day 2), **Why Would You Take an Art Class?** (Day 19), **a day in pieces** (Day 16), and one unselected space. The original thirty-day experience remains accessible.
 
 Edit `refined/projects.json` to fill a slot. Both `refined/index.html` and `refined/project.html?project=selection-01` use the same data and renderer. Each detail page supports the project title, original day, short description, experience/demo, images/videos with captions, changes, original-experiment link, and source-code link. Empty values render clearly labeled placeholders rather than broken links. See `refined/README.md` for the field reference.
 
@@ -62,7 +62,7 @@ Edit `refined/projects.json` to fill a slot. Both `refined/index.html` and `refi
 
 ## Validation
 
-`node scripts/check-portfolio.cjs` verifies all 30 day records and previews, project routes, static HTML/CSS asset links, shared navigation inclusion, JavaScript syntax, the six Refined Works records, all 58 local photograph pairs, matching content snapshots, and the absence of browser-storage dependencies in the portfolio shell.
+`node scripts/check-portfolio.cjs` verifies all 30 day records and previews, project routes, static HTML/CSS asset links, shared navigation inclusion, JavaScript syntax, the five Refined Works records, all 58 local photograph pairs, matching content snapshots, and the absence of browser-storage dependencies in the portfolio shell.
 
 `node scripts/check-refined.cjs` exercises the reusable renderer with empty and populated test data, including media, same-origin demos, source/original links, unsafe URL rejection, and unknown project IDs.
 
@@ -82,11 +82,11 @@ Run `node --test refined/isabel-fm/player.test.mjs` for the audio/authentication
 2. **Images:** larger book presentation, varied childhood/then-and-now compositions, and a clearer five-project collage with progressive reveals.
 3. **Ending:** longer pauses, stronger typography, the returning childhood photograph, and a fine underline on the final sentence.
 
-The page supports reduced motion and needs no browser storage or external services. It is listed as selection 02 in Refined Works.
+The page supports reduced motion and needs no browser storage or external services. It is listed as selection 03 in Refined Works.
 
 ### Refined Day 16: a day in pieces
 
-`refined/photo-quilt/` is selection 03 in Refined Works. The original `day-16-photo-collage/` and its 58 photographs are unchanged. The refined version loads that same local manifest and photo collection. No build, remote hosting, or browser storage is required.
+`refined/photo-quilt/` is selection 04 in Refined Works. The original `day-16-photo-collage/` and its 58 photographs are unchanged. The refined version loads that same local manifest and photo collection. No build, remote hosting, or browser storage is required.
 
 - Hovering protects a tile from exchanges and freezes its fade; a cream outline marks the target. Identity is latched on pointerdown for mouse/touch. During a crossfade the more visible photograph is selected. A cancelled press or drag does not open the viewer.
 - The full-photo dialog freezes scene time, provides previous/next buttons and left/right keyboard navigation, and restores the same collage without reshuffling. Loading results are versioned so rapid navigation cannot show an older request.

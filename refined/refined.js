@@ -6,10 +6,10 @@
  const safeURL=value=>{if(!value)return null;try{const u=new URL(value,root);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}};
  const link=(text,url)=>{const a=el('a',text);a.href=url;return a};
  try{
-  const response=await fetch('projects.json?v=photo-quilt-1');if(!response.ok)throw Error('projects unavailable');
+  const response=await fetch('projects.json?v=five-selections-1');if(!response.ok)throw Error('projects unavailable');
   const projects=await response.json();
   if(!document.body.hasAttribute('data-detail')){
-   const selected=projects.filter(p=>p.title).length;const note=document.querySelector('.introduction .quiet');if(note&&selected)note.textContent=(selected===1?'One refined experiment so far.':selected+' refined experiments so far.')+' The original thirty days are all still here.';
+   const selected=projects.filter(p=>p.title).length;const note=document.querySelector('.introduction .quiet');if(note&&selected)note.textContent=(selected===1?'One refined project so far.':selected+' refined projects so far.')+' The original thirty days are all still here.';
    const grid=el('div',null,'selections');
    for(const [i,p] of projects.entries()){
     const a=link('',`project.html?project=${encodeURIComponent(p.id)}`);a.className='selection';
@@ -43,6 +43,6 @@
   if(original)links.append(link('original experiment ↗',new URL(original.path,root).href));else links.append(el('span','original experiment · awaiting selection','pending-link'));
   if(safeURL(p.source))links.append(link('source code ↗',safeURL(p.source)));else links.append(el('span','source code · awaiting selection','pending-link'));sources.append(links);
   const nav=el('nav',null,'project-pagination');nav.setAttribute('aria-label','Refined project navigation');
-  nav.append(index>0?link('← previous selection',`project.html?project=${encodeURIComponent(projects[index-1].id)}`):el('span'),link('all six','./'),index<projects.length-1?link('next selection →',`project.html?project=${encodeURIComponent(projects[index+1].id)}`):el('span'));container.append(nav);
+  nav.append(index>0?link('← previous selection',`project.html?project=${encodeURIComponent(projects[index-1].id)}`):el('span'),link('all five','./'),index<projects.length-1?link('next selection →',`project.html?project=${encodeURIComponent(projects[index+1].id)}`):el('span'));container.append(nav);
  }catch{container.append(el('p','The projects could not load. Please refresh, or explore the original thirty days.'),link('thirty days','../?view=calendar'))}
 })();

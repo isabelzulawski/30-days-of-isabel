@@ -1,6 +1,23 @@
 [
   {
     "id": "selection-01",
+    "title": "30 days of isabel",
+    "originalDay": 1,
+    "description": "The website that brings all thirty experiments together.",
+    "thumbnail": "entries/day-01.png",
+    "thumbnailAlt": "The handwritten 30 days of isabel website and its floating paper field",
+    "experience": "index.html",
+    "embed": false,
+    "media": [],
+    "changes": [
+      "I kept the handwritten typography, floating paper field, colors, and artwork while refining navigation, spacing, and responsiveness.",
+      "The website now works as a finished portfolio: editing and backup controls are removed, all thirty entries are stored in the repository, and individual projects have consistent return and day-to-day navigation.",
+      "Refined Works brings the final selections together while keeping the original thirty-day experience accessible."
+    ],
+    "source": "https://github.com/isabelzulawski/30-days-of-isabel"
+  },
+  {
+    "id": "selection-02",
     "title": "isabel.fm",
     "originalDay": 2,
     "description": "A little pink stereo that turns playlists into stations, with original synth demos for anyone to explore.",
@@ -25,7 +42,7 @@
     "source": "https://github.com/isabelzulawski/30-days-of-isabel/tree/main/refined/isabel-fm"
   },
   {
-    "id": "selection-02",
+    "id": "selection-03",
     "title": "Why Would You Take an Art Class?",
     "originalDay": 19,
     "description": "A personal essay about engineering, art, and curiosity.",
@@ -42,7 +59,7 @@
     "source": "https://github.com/isabelzulawski/30-days-of-isabel/tree/main/refined/art-class"
   },
   {
-    "id": "selection-03",
+    "id": "selection-04",
     "title": "a day in pieces",
     "originalDay": 16,
     "description": "A moving quilt of 58 personal photographs, made easier to explore one piece at a time.",
@@ -60,33 +77,7 @@
     "source": "https://github.com/isabelzulawski/30-days-of-isabel/tree/main/refined/photo-quilt"
   },
   {
-    "id": "selection-04",
-    "title": null,
-    "originalDay": null,
-    "description": null,
-    "thumbnail": null,
-    "thumbnailAlt": null,
-    "experience": null,
-    "embed": false,
-    "media": [],
-    "changes": null,
-    "source": null
-  },
-  {
     "id": "selection-05",
-    "title": null,
-    "originalDay": null,
-    "description": null,
-    "thumbnail": null,
-    "thumbnailAlt": null,
-    "experience": null,
-    "embed": false,
-    "media": [],
-    "changes": null,
-    "source": null
-  },
-  {
-    "id": "selection-06",
     "title": null,
     "originalDay": null,
     "description": null,

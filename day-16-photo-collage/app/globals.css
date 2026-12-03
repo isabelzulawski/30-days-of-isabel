@@ -1,0 +1,1 @@
+*{box-sizing:border-box}html,body,main{width:100%;height:100%;margin:0;overflow:hidden;background:#9c603e}canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}canvas:focus-visible{outline:2px solid #766957;outline-offset:-3px}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

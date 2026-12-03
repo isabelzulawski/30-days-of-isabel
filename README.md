@@ -89,3 +89,16 @@ Public project: https://isabel-codec-study.isabel-zulawski.chatgpt.site/
 ## Complete portfolio
 
 All 30 days are documented on the main page, with image previews for every entry. Later projects include the shelf cat, photo collage, Sound Lab, personal story, app mockups, MadMapper, microelectronics, workshop, circuit gallery, mini MSG, datamosh, tea experiments, light garden proposal, Knicks ticket landscape, and TouchDesigner fish pond. VLSI coursework contains only a public title; no confidential circuit images are included. Some earlier entries link to their existing hosted applications.
+
+## For assignment review
+
+- GitHub repository: https://github.com/isabelzulawski/30-days-of-isabel
+- Public portfolio: https://isabelzulawski.github.io/30-days-of-isabel/
+- Main portfolio code: `index.html` and `entries.js`; handwriting font and drawings: `fonts/` and `assets/`.
+- Individual project code: the `day-*` directories and `sound-lab/`. Folder names sometimes retain an earlier day number; the dates and assignments in `entries.js` are authoritative.
+- Photo collage source: `day-16-photo-collage/app/`; its live app is linked in that folder’s README.
+- MSG video: `day-29-knicks/watch.html`; interactive visualization: `day-29-knicks/index.html`.
+- TouchDesigner pond project: `day-30-fish-pond/fish-pond.toe` (requires TouchDesigner and the original asset/webcam setup).
+- The VLSI/NDA entry intentionally contains only a public description. Confidential circuit designs are not included.
+
+Some projects are plain HTML/CSS/JavaScript; the photo collage has its own package and run instructions. The repository includes generated artwork and documentation as assets; a static image or video project may not have separate application logic.

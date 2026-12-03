@@ -1,6 +1,6 @@
 # Sick Day
 
-An original, dependency-free pixel-art adventure made for Day 12 of Isabel's 30 days project. Open `dist/index.html` directly, or run `python3 -m http.server 8782 --directory dist`.
+An original, dependency-free pixel-art adventure made for Day 12 of Isabel's 30 days project. Serve the repository root with `python3 -m http.server 8000` and open `/day-12-sick-day/`.
 
 ## Play
 
@@ -14,7 +14,11 @@ All storefronts, interiors, sprites, inventory objects, and lettering are drawn 
 
 ## Verification
 
-- `node --check dist/game.js`
+- `node --check day-12-sick-day/game.js`
 - Browser playthrough: wake up, thermometer, street, clinic, prescription, pharmacy, soup and tea, return home, soup, tea, medicine, select note, attach note, send, bed, ending, restart.
 - Confirmed pharmacy-before-clinic and send-without-attachment hints.
 - Checked all five scenes and the ending visually; browser reported no JavaScript errors.
+
+## Portfolio archive documentation
+
+[Day 12: overview, operation, source files, running instructions and limitations](../docs/days/day-12.md).

@@ -2,7 +2,7 @@
 
 A paper-specific study site for a five-question short-response quiz on Monday, November 9, 2026. Based on the user's supplied nine-page AAAI-25 paper, Ye et al., “Codec Does Matter: Exploring the Semantic Shortcoming of Codec for Audio Language Model,” pp. 25697–25705. Official publication: https://doi.org/10.1609/aaai.v39i24.34761
 
-Open `dist/index.html` directly or serve `dist/`. No build, dependencies, API keys, external grading service, or login is implemented by the app itself. The hosted study site is public: https://isabel-codec-study.isabel-zulawski.chatgpt.site/
+Serve the repository root and open this folder’s `index.html`; no `dist/` directory or build is required. No build, dependencies, API keys, external grading service, or login is implemented by the app itself. The hosted study site is public: https://isabelzulawski.github.io/30-days-of-isabel/day-14-codec-study/
 
 ## Study flow
 
@@ -19,3 +19,7 @@ Figure 1 and Tables 1–6 were checked against rendered PDF pages. The study gui
 ## Verification
 
 Syntax checks; content assertions for six lessons, two sets of five questions, three rubric items each, valid PDF page references, and numerical WER reduction. Browser checks: lesson navigation, interactive pipeline, recall save/reveal, five-answer submission gate, all five reference answers, manual rubric updates, and restoration after reload. Export is a plain-text Blob with saved lesson and quiz responses.
+
+## Portfolio archive documentation
+
+[Day 14: overview, operation, source files, running instructions and limitations](../docs/days/day-14.md).

@@ -12,3 +12,7 @@ References:
 - https://www.imec-int.com/en/what-we-offer/semiconductor-education-and-workforce-development/microchips/how-are-microchips-made
 - https://www.semiconductors.org/semiconductors-101/how-are-semiconductors-made/stage-3-front-end-manufacturing/
 - https://newsroom.intel.com/tech101/how-silicon-die-become-chip-packages
+
+## Portfolio archive documentation
+
+[Day 8: overview, operation, source files, running instructions and limitations](../docs/days/day-08.md).

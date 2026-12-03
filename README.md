@@ -6,6 +6,12 @@ A finished portfolio of thirty experiments, October 23–November 21, 2026. The 
 - **Refined Works:** https://isabelzulawski.github.io/30-days-of-isabel/refined/
 - **Repository:** https://github.com/isabelzulawski/30-days-of-isabel
 
+## For grading and archival review
+
+**[Final submission guide](SUBMISSION.md)** lists the five refined projects, their changes, hosted experiences and source. **[Documentation for all 30 days](docs/README.md)** links a dedicated Markdown explanation of each project and how it works. Every individual day folder also links its numbered document. [Day 1’s document](docs/days/day-01.md) covers the portfolio itself.
+
+The browser projects and presentation code are included. [Archive status](SUBMISSION.md#archive-status-and-material-not-included) explicitly identifies restricted/missing native source, proposal-only work and the latest TouchDesigner source still needed.
+
 ## Run and check
 
 No build or dependency installation is needed for the public portfolio:
@@ -14,6 +20,7 @@ No build or dependency installation is needed for the public portfolio:
 python3 -m http.server 8000
 node scripts/check-portfolio.cjs
 node scripts/check-refined.cjs
+node scripts/check-documentation.cjs
 ```
 
 Open http://localhost:8000. Serve this directory itself, or mount it under any subdirectory; navigation and asset paths are relative. GitHub Pages serves `main` at the repository root. `.nojekyll` preserves the static files.
@@ -33,6 +40,8 @@ Open http://localhost:8000. Serve this directory itself, or mount it under any s
 | `day-*/` | Original individual projects, their source, and documentation |
 | `sound-lab/` | Working sound controls linked from Day 17 |
 | `refined/` | Five selection slots and one reusable project-detail template |
+| `docs/`, `SUBMISSION.md` | All 30 project documents, final-refinement index and archive status |
+| `scripts/check-documentation.cjs` | Checks documentation coverage and relative links |
 | `scripts/check-portfolio.cjs` | Dependency-free checks of routes, assets, content, previews, syntax, and data |
 
 Folder names sometimes retain an earlier assignment number. **`entries.js` and `assets/projects.js` are authoritative for the current day order**, especially Day 22 (tea), Day 26 (mini MSG), Day 28 (light garden), and Day 29 (Knicks).

@@ -2,7 +2,7 @@
 
 **Creative Coding Art and Research Practice · Isabel Zulawski**
 
-## Links to send to the professor
+## Project links
 
 - **Code repository:** [github.com/isabelzulawski/30-days-of-isabel](https://github.com/isabelzulawski/30-days-of-isabel)
 - **Hosted portfolio:** [30 days of isabel](https://isabelzulawski.github.io/30-days-of-isabel/)

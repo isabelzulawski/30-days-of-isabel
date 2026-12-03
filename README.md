@@ -6,7 +6,7 @@ A finished portfolio of thirty experiments, October 23–November 21, 2026. The 
 - **Refined Works:** https://isabelzulawski.github.io/30-days-of-isabel/refined/
 - **Repository:** https://github.com/isabelzulawski/30-days-of-isabel
 
-## For grading and archival review
+## Project documentation
 
 **[Final submission guide](SUBMISSION.md)** lists the five refined projects, their changes, hosted experiences and source. **[Documentation for all 30 days](docs/README.md)** links a dedicated Markdown explanation of each project and how it works. Every individual day folder also links its numbered document. [Day 1’s document](docs/days/day-01.md) covers the portfolio itself.
 

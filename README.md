@@ -1,6 +1,6 @@
 # 30 days of isabel
 
-A finished portfolio of thirty experiments, October 23–November 21, 2026. The floating paper field, original handwriting font, drawings, colors, project artwork, and daily descriptions are retained. A separate **Refined Works** section reserves six spaces for the final submission.
+A finished portfolio of thirty experiments, October 23–November 21, 2026. The floating paper field, original handwriting font, drawings, colors, project artwork, and daily descriptions are retained. A separate **Refined Works** section showcases further-developed experiments for the final submission.
 
 - **Website:** https://isabelzulawski.github.io/30-days-of-isabel/
 - **Refined Works:** https://isabelzulawski.github.io/30-days-of-isabel/refined/
@@ -47,7 +47,7 @@ All 30 entries and preview images have been preserved. The original project file
 
 ## Refined Works
 
-Six **unselected** slots are intentionally displayed. No project descriptions, refinement claims, or final selections have been invented. The original thirty-day experience remains separate and accessible.
+The first selection is **isabel.fm**, a separate refinement of Day 2 with a pink miniature stereo, selectable Spotify playlist stations, and an original procedural-audio demo. Its source and setup notes are in `refined/isabel-fm/`. Five slots remain explicitly unselected, without invented project descriptions. The original thirty-day experience remains separate and accessible.
 
 Edit `refined/projects.json` to fill a slot. Both `refined/index.html` and `refined/project.html?project=selection-01` use the same data and renderer. Each detail page supports the project title, original day, short description, experience/demo, images/videos with captions, changes, original-experiment link, and source-code link. Empty values render clearly labeled placeholders rather than broken links. See `refined/README.md` for the field reference.
 
@@ -67,3 +67,9 @@ Edit `refined/projects.json` to fill a slot. Both `refined/index.html` and `refi
 `node scripts/check-refined.cjs` exercises the reusable renderer with empty and populated test data, including media, same-origin demos, source/original links, unsafe URL rejection, and unknown project IDs.
 
 Browser checks additionally cover the day sequence on a 390px mobile viewport, the calendar and day dialogs, original project controls, the collage’s 58 loaded photos, Refined Works listing/detail pages, parent/subpage navigation, and representative desktop layouts. New selections and substantive changes to individual experiments should be tested again before submission.
+
+## Refined isabel.fm
+
+Open `refined/isabel-fm/` to use the stereo. The demo requires no account. Spotify mode offers ’70s, Lana Del Rey, and classic-rock playlist presets plus your own playlists; it remotely controls an active Spotify device and requires account/app access and the new registered callback. The VU meter analyzes only the original demo audio; Spotify artwork and remote-mode visuals stay static. The original `day-02-player/` is preserved. See `refined/isabel-fm/README.md` for setup, sources, and live-account verification limits.
+
+Run `node --test refined/isabel-fm/player.test.mjs` for the audio/authentication/API tests.

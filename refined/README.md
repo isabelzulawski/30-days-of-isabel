@@ -1,6 +1,6 @@
 # Refined Works
 
-`projects.json` contains six unselected slots. Keep a slot’s `id` stable so links continue to work. Add only Isabel’s chosen projects and actual refinement notes.
+`projects.json` contains six slots: isabel.fm (Day 2) is selected; five remain unselected. Keep a slot’s `id` stable so links continue to work. Add only Isabel’s chosen projects and actual refinement notes.
 
 | Field | Value |
 | --- | --- |

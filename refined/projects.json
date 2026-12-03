@@ -1,16 +1,28 @@
 [
   {
     "id": "selection-01",
-    "title": null,
-    "originalDay": null,
-    "description": null,
-    "thumbnail": null,
-    "thumbnailAlt": null,
-    "experience": null,
+    "title": "isabel.fm",
+    "originalDay": 2,
+    "description": "A little pink stereo that turns playlists into stations, with original synth demos for anyone to explore.",
+    "thumbnail": "refined/isabel-fm/preview.jpg",
+    "thumbnailAlt": "The refined pink-and-chrome isabel.fm miniature stereo",
+    "experience": "refined/isabel-fm/",
     "embed": false,
-    "media": [],
-    "changes": null,
-    "source": null
+    "media": [
+      {
+        "type": "image",
+        "src": "refined/isabel-fm/preview.jpg",
+        "alt": "isabel.fm with a CD compartment, pink track display, VU meter, station tuner and playback controls",
+        "caption": "The refined miniature stereo in demo mode."
+      }
+    ],
+    "changes": [
+      "I kept the original pink-and-chrome palette, the flower, and the early digital-player feel, then reshaped the two-window layout into a miniature stereo with tactile controls and a disc compartment.",
+      "The tuner now switches between stations. Spotify presets include a ’70s mix, This Is Lana Del Rey, and Rock Classics, with options to load your own playlists or add a playlist link. The Lana preset is an artist playlist, not an automatically generated radio feed.",
+      "The demo is now nine original procedural sketches across three distinct stations. Its VU meter measures the generated audio; the spinning disc is decorative. In Spotify remote mode, the meter and disc stay still and album artwork remains unchanged.",
+      "I separated the demo audio, Spotify connection, and interface code; added connection recovery and device-aware controls; and tested authentication and API errors with mocked responses. The original Day 2 remains intact."
+    ],
+    "source": "https://github.com/isabelzulawski/30-days-of-isabel/tree/main/refined/isabel-fm"
   },
   {
     "id": "selection-02",

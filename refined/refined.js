@@ -6,16 +6,17 @@
  const safeURL=value=>{if(!value)return null;try{const u=new URL(value,root);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}};
  const link=(text,url)=>{const a=el('a',text);a.href=url;return a};
  try{
-  const response=await fetch('projects.json');if(!response.ok)throw Error('projects unavailable');
+  const response=await fetch('projects.json?v=isabel-fm-1');if(!response.ok)throw Error('projects unavailable');
   const projects=await response.json();
   if(!document.body.hasAttribute('data-detail')){
+   const selected=projects.filter(p=>p.title).length;const note=document.querySelector('.introduction .quiet');if(note&&selected)note.textContent=(selected===1?'One refined experiment so far.':selected+' refined experiments so far.')+' The original thirty days are all still here.';
    const grid=el('div',null,'selections');
    for(const [i,p] of projects.entries()){
     const a=link('',`project.html?project=${encodeURIComponent(p.id)}`);a.className='selection';
     a.append(el('span',`selection ${String(i+1).padStart(2,'0')}`,'slot-label'));
     if(safeURL(p.thumbnail)){const img=el('img');img.src=safeURL(p.thumbnail);img.alt=p.thumbnailAlt||'';a.append(img)}
     a.append(el('h2',p.title||'Project not yet selected'));
-    a.append(el('p',p.description||'A place for a refined experiment.'));
+    a.append(el('p',p.title&&p.originalDay?'from day '+String(p.originalDay).padStart(2,'0'):'A place for a refined experiment.'));
     a.append(el('span',p.title?'view project ↗':'view reserved space ↗','open'));grid.append(a);
    }container.append(grid);return;
   }

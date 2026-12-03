@@ -252,8 +252,8 @@ window.ISABEL_ENTRIES = {
   },
   "30": {
     "title": "water ripples",
-    "work": "a moving water study made in touchdesigner",
-    "process": "exploring water textures, ripples, and the changing patterns on the surface",
+    "work": "an interactive water study made in touchdesigner, where a webcam captures my movements and changes the ripples",
+    "process": "using webcam input to make the water ripples respond to my movements",
     "inspiration": "the movement and texture of water",
     "link": "day-30-fish-pond/",
     "imagePath": "entries/day-30-water-ripples.jpg",

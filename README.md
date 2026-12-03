@@ -73,3 +73,13 @@ Browser checks additionally cover the day sequence on a 390px mobile viewport, t
 Open `refined/isabel-fm/` to use the stereo. The demo requires no account. Spotify mode offers ’70s, Lana Del Rey, and classic-rock playlist presets plus your own playlists; it remotely controls an active Spotify device and requires account/app access and the new registered callback. The VU meter analyzes only the original demo audio; Spotify artwork and remote-mode visuals stay static. The original `day-02-player/` is preserved. See `refined/isabel-fm/README.md` for setup, sources, and live-account verification limits.
 
 Run `node --test refined/isabel-fm/player.test.mjs` for the audio/authentication/API tests.
+
+### Refined Day 19: Why Would You Take an Art Class?
+
+`refined/art-class/` is a separate refinement; `day-19-art-class/` remains unchanged. The refined page reuses the original local images and preserves every essay sentence and caption.
+
+1. **Opening:** more intentional title composition, a subtle entrance, and a minimal reading arrow.
+2. **Images:** larger book presentation, varied childhood/then-and-now compositions, and a clearer five-project collage with progressive reveals.
+3. **Ending:** longer pauses, stronger typography, the returning childhood photograph, and a fine underline on the final sentence.
+
+The page supports reduced motion and needs no browser storage or external services. It is listed as selection 02 in Refined Works.

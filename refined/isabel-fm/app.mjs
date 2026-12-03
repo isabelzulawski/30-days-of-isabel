@@ -1,6 +1,6 @@
 import{DEMO_STATIONS,DEFAULT_STATIONS,playlistId,mergedStations,capability,formatTime}from'./stations.mjs?v=stereo-1';
 import{DemoAudio}from'./audio.mjs?v=stereo-1';
-import{SpotifyRemote,storage}from'./spotify.mjs?v=stereo-1';
+import{SpotifyRemote,storage}from'./spotify.mjs?v=spotify-connect-2';
 import{CLIENT_ID,CURATED_STATIONS}from'./config.mjs?v=stereo-1';
 const $=id=>document.getElementById(id),local=storage('localStorage'),audio=new DemoAudio();
 const redirect=location.origin+location.pathname;

@@ -72,3 +72,7 @@ node scripts/check-refined.cjs
 The player tests use mocked Spotify responses to cover PKCE/state verification, successful callback exchange, single-flight refresh, 401 recovery, 403/404/network errors, 429 cooldowns and quota errors, no-content responses, context playback, disconnect races, denied storage, station validation, audio cancellation, and analyser-driven relative levels.
 
 Browser QA covers original demo playback/pause, mute, station/track selection, seeking, repeat/bookmark controls, disconnected Spotify setup/recovery, preset destinations, mobile overflow, and portfolio links. **Authenticated playback has not been exercised against a real account.** The owner must register the production callback and test with an allowed Premium user and an active device. The demo and playlist links work independently of that setup.
+
+### Browser connection compatibility
+
+The default fetch is explicitly bound to the browser global, so host APIs that require a Window receiver do not receive the SpotifyRemote instance instead. Browser invocation failures are distinguished from network failures. Reload and start a fresh sign-in after a failed callback; the one-time verifier from that attempt has already been cleared. Network filters and browser privacy tools can still block Spotify requests. No tokens or secrets are included in error messages.

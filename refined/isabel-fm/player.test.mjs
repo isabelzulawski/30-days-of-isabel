@@ -24,3 +24,16 @@ test('pausing while AudioContext resumes prevents obsolete demo playback',async(
 test('VU level is derived from audio samples and parks when stopped',()=>{const a=new DemoAudio();a.timer=1;a.samples=new Float32Array(4);a.analyser={getFloatTimeDomainData(b){b.fill(.05)}};const loud=a.level();a.analyser.getFloatTimeDomainData=b=>b.fill(.005);assert(loud>a.level());assert(a.level()>0);a.timer=null;assert.equal(a.level(),0)});
 
 test('malformed Spotify responses become a recoverable interface error',async()=>{const r=remoteWith(async()=>new Response('not json',{status:200}));await assert.rejects(r.api('me/player'),e=>e.code==='RESPONSE')});
+
+// WebKit and other host APIs may require Window as the fetch receiver.
+test('default browser fetch retains its global receiver',async()=>{
+ const original=globalThis.fetch;let called=false;
+ try{
+  globalThis.fetch=function(){if(this!==globalThis)throw new TypeError('Illegal invocation');called=true;return Promise.resolve(response({ok:true}));};
+  const r=new SpotifyRemote({session:session()});assert.deepEqual(await (await r.request('https://api.spotify.com/v1/me/player')).json(),{ok:true});assert(called);
+ }finally{globalThis.fetch=original;}
+});
+test('host invocation errors are distinguished from unreachable Spotify',async()=>{
+ const r=remoteWith(async()=>{throw new TypeError('Illegal invocation');});
+ await assert.rejects(r.api('me/player'),e=>e.code==='BROWSER');
+});

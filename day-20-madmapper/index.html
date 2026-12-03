@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projecting text with MadMapper</title>
+<meta name="description" content="A first experiment with projecting text in MadMapper.">
+<style>
+:root { color-scheme: dark; --pink:#ff8fd4; --line:#582941; }
+* { box-sizing:border-box; }
+body { margin:0; background:#000; color:var(--pink); font: 1rem/1.6 "Geist", system-ui, sans-serif; }
+main { width:min(100% - 2.5rem, 68rem); margin:auto; padding:clamp(3rem,8vw,7rem) 0 4rem; }
+h1,h2,p,figure { margin:0; }
+h1 { font-size:clamp(3.1rem,9vw,8rem); line-height:.9; letter-spacing:-.075em; font-weight:750; }
+h1 span { display:block; }
+header p { max-width:38rem; margin-top:1.6rem; font-size:clamp(1rem,2vw,1.25rem); }
+section { margin-top:clamp(3rem,7vw,5.5rem); }
+h2 { font-size:clamp(1.7rem,4vw,2.5rem); line-height:1.1; letter-spacing:-.045em; margin-bottom:1rem; }
+img,video { display:block; width:100%; border:1px solid var(--line); background:#0c070b; }
+img { height:auto; }
+figcaption { margin-top:.65rem; font-size:.9rem; color:#eda7d1; }
+ol { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; padding:0; margin:2rem 0 0; list-style:none; counter-reset:steps; }
+li { border-top:1px solid var(--line); padding-top:1rem; counter-increment:steps; }
+li::before { content:"0" counter(steps); display:block; font: .8rem/1 monospace; margin-bottom:.7rem; }
+li strong { display:block; font-size:1.1rem; }
+.clips { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+video { aspect-ratio:4/3; object-fit:contain; }
+@media(max-width:640px) { ol,.clips { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>projecting text <span>with MadMapper</span></h1>
+<p>Keene gave me a projector to play with!</p>
+</header>
+<section aria-labelledby="setup">
+<h2 id="setup">setting up the text</h2>
+<figure>
+<img src="madmapper.png" width="1444" height="884" alt="MadMapper with ‘ricky is awesome’ in the input on the left and mapped in pink on the output stage on the right.">
+<figcaption>The input on the left shows the original text. The stage on the right shows how it’s shaped for the projection.</figcaption>
+</figure>
+<ol>
+<li><strong>Make a surface</strong>I started with a Quad, a four-cornered surface I could adjust on the stage.</li>
+<li><strong>Add the words</strong>I used the Text Generator to type “ricky is awesome,” then changed the surface color to pink.</li>
+<li><strong>Fit the projection</strong>I adjusted the corners in the output view to change the shape and placement of the text.</li>
+</ol>
+</section>
+<section aria-labelledby="tests">
+<h2 id="tests">projection tests</h2>
+<div class="clips">
+<figure><video controls playsinline preload="none" poster="projection-4274.jpg" aria-label="First projection test" src="projection-4274.mp4"></video><figcaption>first test</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="projection-4276.jpg" aria-label="Second projection test" src="projection-4276.mp4"></video><figcaption>second test</figcaption></figure>
+</div>
+</section>
+</main>
+</body>
+</html>

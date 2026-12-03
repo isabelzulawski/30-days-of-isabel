@@ -18,7 +18,7 @@ The exported Day 1 “digital portfolio” and Day 2 “isabel.fm” entries and
 - `entries/entries.json`: saved entry snapshot
 - `entries.js`: browser-ready version of the snapshot
 
-Live site: https://thirty-days-isabel-field.calmpixie5.chatgpt.site/
+Live site: https://isabelzulawski.github.io/30-days-of-isabel/
 
 ## Day 2 — isabel.fm
 
@@ -85,3 +85,7 @@ A pixel drawing studio with two canvas sizes, palettes, custom colors, pencil, f
 The November 5 entry documents a study tool for the X-Codec paper, with six lessons, written recall, two sets of five short-response practice questions, reference answers, and self-assessment rubrics. Source and the supplied paper: `day-14-codec-study/`. Answers stay in the current browser and are not committed.
 
 Public project: https://isabel-codec-study.isabel-zulawski.chatgpt.site/
+
+## Complete portfolio
+
+All 30 days are documented on the main page, with image previews for every entry. Later projects include the shelf cat, photo collage, Sound Lab, personal story, app mockups, MadMapper, microelectronics, workshop, circuit gallery, mini MSG, datamosh, tea experiments, light garden proposal, Knicks ticket landscape, and TouchDesigner fish pond. VLSI coursework contains only a public title; no confidential circuit images are included. Some earlier entries link to their existing hosted applications.

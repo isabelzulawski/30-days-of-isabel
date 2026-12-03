@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Lab</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f5f2e9; color: #292b24; font: 16px/1.5 system-ui, sans-serif }
+main { max-width: 1050px; margin: auto; padding: clamp(18px, 4vw, 48px) }
+h1 { font: 500 1.5rem Georgia, serif; margin: 0 }
+h2 { font-size: 1rem; margin: 0 0 14px }
+header, .actions, .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+header { justify-content: space-between }
+.instrument { margin: 18px 0; padding: 18px 24px; background: #e8ebdf; border: 1px solid #cdd2c2; border-radius: 14px; display: grid; grid-template-columns: minmax(160px, 1fr) 2fr; align-items: center; gap: 14px }
+.readout { font: 500 clamp(2.5rem, 7vw, 5rem)/1.05 ui-monospace, monospace; letter-spacing: -.07em; white-space: nowrap }
+.readout small { font-size: .3em; letter-spacing: 0 }
+canvas { width: 100%; height: 100px; display: block }
+.layout { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+section { padding: 18px; border: 1px solid #d8d5ca; border-radius: 14px; min-width: 0 }
+label { display: block; font-size: .83rem }
+input, select, button { font: inherit; color: inherit; min-width: 0 }
+input[type=range] { width: 100%; accent-color: #52664f; margin: 7px 0 11px }
+input[type=number], select, button { padding: 8px 10px; border: 1px solid #a9ad9f; border-radius: 8px; background: #fffcf4 }
+input[type=number], select { width: 100% }
+button { cursor: pointer }
+button:disabled { opacity: .5; cursor: default }
+[hidden] { display: none !important }
+button.primary { background: #41553f; color: white; border-color: #41553f }
+#mute { color: #7d342b; border-color: #ad7b70 }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(85px, 1fr)); gap: 8px; margin: 12px 0 }
+.row > label { flex: 1 }
+small { color: #50554a }
+.readout small { color: inherit }
+#steps { display: flex; flex-wrap: wrap; gap: 5px; max-height: 95px; overflow: auto; margin: 10px 0 0; padding: 0; list-style: none }
+#steps li { padding: 3px 7px; background: #e9e7dc; border-radius: 5px; font: .8rem ui-monospace, monospace }
+#steps li[aria-current=true] { background: #41553f; color: white }
+@media (max-width: 690px) { .layout { grid-template-columns: 1fr } .instrument { grid-template-columns: 1fr } canvas { height: 55px } }
+</style>
+<main>
+<header>
+  <h1>Sound Lab</h1>
+  <div class="actions"><button class="primary" id="start">Start tone</button><button id="stop" disabled>Stop</button><button id="mute">Mute</button></div>
+</header>
+<div class="instrument">
+  <div><div class="readout"><span id="hz">175</span> <small>Hz</small></div><small id="status" role="status">Ready</small></div>
+  <canvas id="wave" width="700" height="180" aria-label="Illustration of the generated waveform" role="img"></canvas>
+</div>
+<div class="layout">
+<section aria-labelledby="signal">
+  <h2 id="signal">Signal</h2>
+  <label for="frequency">Frequency</label><input id="frequency" type="range" min="20" max="1000" value="175">
+  <div class="row">
+    <button id="minus" aria-label="Decrease frequency">−</button><button id="plus" aria-label="Increase frequency">+</button>
+    <label>Exact frequency (Hz)<input id="exact" type="number" min="20" max="1000" value="175" step="any"></label>
+    <label>Adjustment (Hz)<select id="adjust"><option>1</option><option>5</option><option selected>10</option><option>25</option><option>50</option></select></label>
+  </div>
+  <label for="amp">Digital amplitude <output id="level">0%</output></label><input id="amp" type="range" min="0" max="100" value="0">
+  <div class="row">
+    <label>Waveform<select id="shape"><option value="sine">Sine</option><option value="triangle">Triangle</option><option value="square">Square</option><option value="sawtooth">Sawtooth</option></select></label>
+    <label>Output limit (%)<input id="limit" type="number" min="0" max="100" value="10"></label>
+  </div>
+</section>
+<section aria-labelledby="automation">
+  <h2 id="automation">Frequency program</h2>
+  <div class="row" role="group" aria-label="Program mode"><button id="sweep" aria-pressed="false">Continuous sweep</button><button id="scan" aria-pressed="true" class="primary">Stepped scan</button></div>
+  <form id="program">
+    <div class="fields">
+      <label>Start (Hz)<input id="from" type="number" min="20" max="1000" step="any" value="100" required></label>
+      <label>End (Hz)<input id="to" type="number" min="20" max="1000" step="any" value="200" required></label>
+      <label id="incrementField">Increment (Hz)<input id="increment" type="number" min="0.1" max="980" step="any" value="25" required></label>
+      <label><span id="durationLabel">Hold (seconds)</span><input id="duration" type="number" min="0.1" max="3600" step="any" value="3" required></label>
+    </div>
+    <div class="actions">
+      <button class="primary" id="run">Start scan</button><button type="button" id="pause" disabled>Pause</button><button type="button" id="resume" disabled>Resume</button>
+    </div>
+  </form>
+  <small id="progress"></small>
+  <ol id="steps" aria-label="Scan frequencies"></ol>
+</section>
+<section aria-labelledby="presetTitle">
+  <div class="row"><h2 id="presetTitle" style="margin:0">Presets</h2><button id="save">Save current frequency</button></div>
+  <div id="presets" class="row" style="margin-top:8px"></div>
+</section>
+</div>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const format = value => Number(value.toFixed(2)).toString();
+const fade = 0.025;
+let context, output, voice, program, pending = false, operation = 0;
+let frequency = 175;
+let stepped = true;
+let lastStep = -1;
+let presets = [];
+try {
+  const stored = JSON.parse(localStorage.getItem('sound-lab-presets') || '[]');
+  if (Array.isArray(stored)) presets = stored.filter(value => Number.isFinite(value) && value >= 20 && value <= 1000);
+} catch { /* Storage can be unavailable for local files. */ }
+
+function scanFrequencies(start, end, increment) {
+  const count = Math.floor(Math.abs(end - start) / increment + 1e-9);
+  const direction = Math.sign(end - start);
+  const values = Array.from({ length: count + 1 }, (_, i) => start + direction * i * increment);
+  if (Math.abs(values.at(-1) - end) < 1e-8) values[values.length - 1] = end;
+  else values.push(end);
+  return values;
+}
+function getSteps() {
+  if (!stepped || ['from', 'to', 'increment'].some(id => !el(id).validity.valid)) return [];
+  return scanFrequencies(el('from').valueAsNumber, el('to').valueAsNumber, el('increment').valueAsNumber);
+}
+function renderSteps(values) {
+  el('steps').replaceChildren(...values.map(value => {
+    const item = document.createElement('li');
+    item.textContent = format(value);
+    return item;
+  }));
+  lastStep = -1;
+}
+function setMode(mode) {
+  stepped = mode;
+  for (const [id, active] of [['scan', mode], ['sweep', !mode]]) {
+    el(id).setAttribute('aria-pressed', String(active));
+    el(id).classList.toggle('primary', active);
+  }
+  el('incrementField').hidden = !mode;
+  el('increment').disabled = !mode;
+  el('durationLabel').textContent = mode ? 'Hold (seconds)' : 'Duration (seconds)';
+  el('run').textContent = mode ? 'Start scan' : 'Start sweep';
+  el('progress').textContent = '';
+  renderSteps(getSteps());
+}
+function amplitude() {
+  return Number(el('amp').value) * clamp(el('limit').valueAsNumber || 0, 0, 100) / 10000;
+}
+function applyAmplitude() {
+  el('level').value = el('amp').value + '%';
+  if (output) output.gain.setTargetAtTime(amplitude(), context.currentTime, 0.012);
+}
+function setFrequency(value) {
+  if (!Number.isFinite(value)) return;
+  frequency = clamp(value, 20, 1000);
+  el('frequency').value = frequency;
+  el('exact').value = frequency;
+  if (voice && !program) voice.osc.frequency.setTargetAtTime(frequency, context.currentTime, 0.012);
+}
+async function prepare() {
+  if (!context) {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    context = new Audio();
+    output = context.createGain();
+    output.gain.value = amplitude();
+    output.connect(context.destination);
+  }
+  await context.resume();
+}
+function makeVoice(value, start, end = Infinity) {
+  const osc = context.createOscillator();
+  const envelope = context.createGain();
+  osc.type = el('shape').value;
+  osc.frequency.setValueAtTime(value, start);
+  osc.connect(envelope).connect(output);
+  envelope.gain.setValueAtTime(0, start);
+  envelope.gain.linearRampToValueAtTime(1, Math.min(start + fade, (start + end) / 2));
+  osc.start(start);
+  if (Number.isFinite(end)) {
+    envelope.gain.setValueAtTime(1, Math.max((start + end) / 2, end - fade));
+    envelope.gain.linearRampToValueAtTime(0, end);
+    osc.stop(end);
+  }
+  osc.onended = () => {
+    osc.disconnect();
+    envelope.disconnect();
+  };
+  return { osc, envelope, end };
+}
+function releaseVoice(immediate = false) {
+  if (!voice) return;
+  const now = context.currentTime;
+  const { osc, envelope, end } = voice;
+  voice = null;
+  if (immediate || end > now + fade) {
+    envelope.gain.cancelScheduledValues(now);
+    if (immediate) envelope.gain.setValueAtTime(0, now);
+    else envelope.gain.setTargetAtTime(0, now, fade / 5);
+    osc.stop(immediate ? now : now + fade);
+  }
+}
+function buttons() {
+  el('stop').disabled = !voice && !program && !pending;
+  el('start').disabled = pending || !!program || !!voice;
+  for (const id of ['scan', 'sweep', 'from', 'to', 'duration', 'run', 'frequency', 'exact', 'minus', 'plus', 'shape', 'adjust', 'amp', 'limit']) {
+    el(id).disabled = !!program || pending;
+  }
+  el('increment').disabled = !stepped || !!program || pending;
+  el('pause').disabled = pending || !program?.steps || program.paused;
+  el('resume').disabled = pending || !program?.paused;
+  el('presets').querySelectorAll('button').forEach(button => { button.disabled = !!program || pending; });
+}
+function stop(label, immediate = false) {
+  operation++;
+  pending = false;
+  releaseVoice(immediate);
+  program = null;
+  el('progress').textContent = '';
+  el('steps').children[lastStep]?.removeAttribute('aria-current');
+  lastStep = -1;
+  el('status').textContent = label;
+  buttons();
+}
+async function launch(start) {
+  const request = ++operation;
+  pending = true;
+  buttons();
+  try {
+    await prepare();
+    if (request !== operation) return;
+    pending = false;
+    applyAmplitude();
+    start();
+    buttons();
+  } catch {
+    if (request === operation) stop('Audio could not start', true);
+  }
+}
+function currentFrequency(run, elapsed) {
+  if (!run.steps) return run.from + (run.to - run.from) * clamp(elapsed / run.total, 0, 1);
+  const step = Math.min(run.steps.length - 1, Math.floor(elapsed / run.duration));
+  const within = elapsed - step * run.duration;
+  const glide = step === 0 ? 0 : Math.min(run.duration / 4, fade);
+  if (!glide || within >= glide) return run.steps[step];
+  return run.steps[step - 1] + (run.steps[step] - run.steps[step - 1]) * within / glide;
+}
+function playProgram(run) {
+  const start = context.currentTime + 0.01;
+  const end = start + run.total - run.elapsed;
+  run.started = start - run.elapsed;
+  run.paused = false;
+  const playing = makeVoice(currentFrequency(run, run.elapsed), start, end);
+  voice = playing;
+  const pitch = playing.osc.frequency;
+  if (run.steps) {
+    const glide = Math.min(run.duration / 4, fade);
+    for (let i = Math.max(1, Math.floor(run.elapsed / run.duration)); i < run.steps.length; i++) {
+      const change = run.started + i * run.duration;
+      if (change >= start) pitch.setValueAtTime(run.steps[i - 1], change);
+      if (change + glide > start) pitch.linearRampToValueAtTime(run.steps[i], change + glide);
+    }
+  } else pitch.linearRampToValueAtTime(run.to, end);
+  playing.osc.addEventListener('ended', () => {
+    if (voice !== playing) return;
+    voice = null;
+    setFrequency(run.to);
+    stop('Complete');
+  });
+  el('status').textContent = run.steps ? 'Scanning' : 'Sweeping';
+}
+el('start').onclick = () => launch(() => {
+  voice = makeVoice(frequency, context.currentTime);
+  el('status').textContent = 'Playing tone';
+});
+el('stop').onclick = () => stop('Stopped');
+el('mute').onclick = () => {
+  el('amp').value = 0;
+  if (output) {
+    output.gain.cancelScheduledValues(context.currentTime);
+    output.gain.setValueAtTime(0, context.currentTime);
+  }
+  applyAmplitude();
+  stop('Muted', true);
+};
+window.addEventListener('pagehide', () => {
+  stop('Stopped', true);
+  if (context?.state === 'running') context.suspend().catch(() => {});
+});
+el('program').onsubmit = event => {
+  event.preventDefault();
+  const duration = el('duration').valueAsNumber;
+  const from = el('from').valueAsNumber;
+  const to = el('to').valueAsNumber;
+  const steps = stepped ? getSteps() : null;
+  if (stepped && !steps.length) return;
+  const run = { from, to, steps, duration, total: duration * (steps?.length ?? 1), elapsed: 0, paused: false };
+  stop('Ready');
+  launch(() => {
+    program = run;
+    if (steps) renderSteps(steps);
+    playProgram(run);
+  });
+};
+el('pause').onclick = () => {
+  const elapsed = clamp(context.currentTime - program.started, 0, program.total);
+  if (elapsed >= program.total) return;
+  program.elapsed = elapsed;
+  program.paused = true;
+  releaseVoice();
+  el('status').textContent = 'Paused';
+  buttons();
+};
+el('resume').onclick = () => launch(() => playProgram(program));
+el('scan').onclick = () => setMode(true);
+el('sweep').onclick = () => setMode(false);
+for (const id of ['from', 'to', 'increment']) el(id).oninput = () => renderSteps(getSteps());
+el('frequency').oninput = () => setFrequency(el('frequency').valueAsNumber);
+el('exact').onchange = () => setFrequency(el('exact').valueAsNumber || frequency);
+el('minus').onclick = () => setFrequency(frequency - Number(el('adjust').value));
+el('plus').onclick = () => setFrequency(frequency + Number(el('adjust').value));
+el('amp').oninput = applyAmplitude;
+el('limit').oninput = applyAmplitude;
+el('shape').onchange = () => {
+  if (!voice) return;
+  releaseVoice();
+  voice = makeVoice(frequency, context.currentTime);
+};
+function renderPresets() {
+  el('presets').replaceChildren(...presets.map(value => {
+    const button = document.createElement('button');
+    button.textContent = format(value) + ' Hz';
+    button.onclick = () => setFrequency(value);
+    return button;
+  }));
+  buttons();
+}
+el('save').onclick = () => {
+  const value = Number(el('hz').textContent);
+  if (presets.includes(value)) return;
+  presets = [...presets, value].sort((a, b) => a - b);
+  try { localStorage.setItem('sound-lab-presets', JSON.stringify(presets)); }
+  catch { el('status').textContent = 'Preset saved for this session'; }
+  renderPresets();
+};
+const wave = el('wave');
+const pen = wave.getContext('2d');
+let lastDisplay = '';
+function draw() {
+  let value = frequency;
+  if (program) {
+    const elapsed = program.paused ? program.elapsed : clamp(context.currentTime - program.started, 0, program.total);
+    value = currentFrequency(program, elapsed);
+    if (program.steps) {
+      const step = Math.min(program.steps.length - 1, Math.floor(elapsed / program.duration));
+      if (step !== lastStep) {
+        el('steps').children[lastStep]?.removeAttribute('aria-current');
+        const active = el('steps').children[step];
+        active.setAttribute('aria-current', 'true');
+        if (active.offsetTop < el('steps').offsetTop + el('steps').scrollTop ||
+            active.offsetTop + active.offsetHeight > el('steps').offsetTop + el('steps').scrollTop + el('steps').clientHeight) {
+          el('steps').scrollTop = active.offsetTop - el('steps').offsetTop;
+        }
+        el('progress').textContent = 'Step ' + (step + 1) + ' of ' + program.steps.length;
+        lastStep = step;
+      }
+    }
+  }
+  const display = format(value);
+  const shape = el('shape').value;
+  const gain = amplitude();
+  const key = [display, shape, gain].join('|');
+  if (key !== lastDisplay) {
+    el('hz').textContent = display;
+    lastDisplay = key;
+    const middle = wave.height / 2;
+    pen.clearRect(0, 0, wave.width, wave.height);
+    pen.beginPath();
+    for (let x = 0; x <= wave.width; x++) {
+      const phase = (x / wave.width * (1 + value / 85)) % 1;
+      const signal = shape === 'sine' ? Math.sin(phase * 2 * Math.PI)
+        : shape === 'triangle' ? 1 - 4 * Math.abs(phase - .5)
+        : shape === 'square' ? (phase < .5 ? 1 : -1) : 2 * phase - 1;
+      pen.lineTo(x, middle - signal * middle * .85 * Math.sqrt(gain));
+    }
+    pen.strokeStyle = '#53684e';
+    pen.lineWidth = 2.5;
+    pen.stroke();
+  }
+  requestAnimationFrame(draw);
+}
+setMode(true);
+renderPresets();
+draw();
+</script>
+</html>

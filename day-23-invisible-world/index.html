@@ -6,18 +6,38 @@
 <title>Understanding Microelectronics</title>
 <style>
 :root{color:#242338;background:#f8f6ef;font:17px/1.6 "Instrument Sans",system-ui,sans-serif;--violet:#5742ad;--ink:#242338}
-*{box-sizing:border-box}body{margin:0}main{width:min(100% - 36px,1040px);margin:auto}header,section,footer{padding:clamp(2.8rem,8vw,6rem) 0;border-bottom:1px solid #d9d3e1}h1,h2,p,figure{margin:0}h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.055em}h1{font-size:clamp(3.5rem,11vw,9rem)}h2{font-size:clamp(2.45rem,6vw,5rem)}p{max-width:62ch;margin-top:1rem}small{display:block;margin-top:1rem;color:#e3ddff}a{color:var(--violet)}button{font:inherit;cursor:pointer;color:inherit;background:#fff;border:1px solid #b5a8d9;border-radius:100px;padding:.45rem .95rem}button:not(.wafer)[aria-pressed=true],button.primary{color:white;background:var(--violet);border-color:var(--violet)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ce4777;outline-offset:4px}nav{margin-top:1.5rem}nav a{display:inline-block;margin:0 1rem .5rem 0}.intro{color:var(--violet);font-size:clamp(1.15rem,3vw,1.5rem)}.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,5vw,4.5rem);align-items:center}.scene{height:360px;background:#e9e2fe;overflow:hidden;border-radius:1.5rem;display:grid;place-items:center}.phone{width:132px;height:239px;border:5px solid #353156;border-radius:24px;background:#39315f;position:relative;transform:scale(var(--zoom,1));transform-origin:50% 45%;will-change:transform}.board{position:absolute;inset:12% 10%;border-radius:9px;background:repeating-linear-gradient(90deg,#46866e 0 10px,#498b73 10px 12px)}.chip{position:absolute;top:45%;left:50%;translate:-50% -50%;width:32px;height:32px;background:#d5c5ff;border:4px solid #2e245d;box-shadow:0 0 0 3px #e9cf97}.chip:after{content:"";position:absolute;inset:3px;background:repeating-linear-gradient(45deg,#7b6ab5 0 1px,transparent 1px 3px)}.phone-scroll{min-height:76vh}.wafer-stage{background:#efe5fb;border-radius:1.5rem;min-height:305px;display:grid;place-items:center;position:relative;overflow:hidden}.wafer{width:220px;height:220px;max-width:90%;border-radius:50%;padding:0;background:repeating-linear-gradient(0deg,transparent 0 15px,#3a2e655f 15px 16px),repeating-linear-gradient(90deg,transparent 0 15px,#3a2e655f 15px 16px),conic-gradient(#ffd4b0,#a3b5ff,#88e2cc,#fdd1e9,#ffd4b0);transition:transform .4s}.wafer:hover,.wafer[aria-pressed=true]{color:var(--ink);background-color:#bca9f4;transform:scale(1.12)}.die{position:absolute;top:50%;left:50%;width:112px;height:112px;translate:-50% -50%;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 10px,#c1b4ef 10px 12px),repeating-linear-gradient(0deg,#56459a 0 15px,#dbb36e 15px 17px);border:5px solid #282040;box-shadow:0 8px 30px #30235366;opacity:0;transform:scale(.2);transition:transform .35s,opacity .25s}.wafer:hover+.die,.wafer:focus-visible+.die,.wafer[aria-pressed=true]+.die{transform:scale(1);opacity:1}figcaption{font-size:.88rem;margin-top:.65rem}.scope{background:#1b1731;color:#fbf8ff;border-radius:1.6rem;padding:clamp(1rem,4vw,2.5rem);margin-top:1.8rem}.scope canvas{display:block;width:100%;height:clamp(250px,48vw,440px);border:1px solid #6d608b;border-radius:.8rem;background:#221c3a}.scope label{display:block;margin:.8rem 0 .1rem}.scope input{width:100%;accent-color:#d3b9ff}.scope button{background:#33294f;border-color:#766598}.scope button[aria-pressed=true]{background:#e6d6ff;color:#241a3e}.row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}.scope .row{margin-top:.7rem}.demo{background:#eee7fb;border-radius:1.45rem;padding:clamp(1.1rem,4vw,2rem)}.output{font-size:3rem;font-variant-numeric:tabular-nums;line-height:1.2}.wire{height:68px;display:flex;align-items:center;margin-bottom:.6rem}.wire span{height:4px;flex:1;background:#736495}.wire b{height:4px;width:56px;background:#736495;transform:rotate(-25deg);transform-origin:left;transition:transform .3s}.wire.on b{transform:rotate(0)}.wire.on>*{background:#168069;box-shadow:0 0 10px #39ba86}.memory{display:flex;align-items:center;flex-wrap:wrap;gap:1.2rem}.memory p{margin:0}.memory strong{display:block}.closing{font-size:1.35rem}.sources{font-size:.85rem}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:700px){.split{grid-template-columns:1fr}.phone-scroll{min-height:0}.scene{height:290px}}@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important}}
+*{box-sizing:border-box}body{margin:0}main{width:min(100% - 36px,1040px);margin:auto}header,section,footer{padding:clamp(2.8rem,8vw,6rem) 0;border-bottom:1px solid #d9d3e1}h1,h2,p,figure{margin:0}h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.055em}h1{font-size:clamp(3.5rem,11vw,9rem)}h2{font-size:clamp(2.45rem,6vw,5rem)}p{max-width:62ch;margin-top:1rem}small{display:block;margin-top:1rem;color:#e3ddff}a{color:var(--violet)}button{font:inherit;cursor:pointer;color:inherit;background:#fff;border:1px solid #b5a8d9;border-radius:100px;padding:.45rem .95rem}button:not(.wafer)[aria-pressed=true],button.primary{color:white;background:var(--violet);border-color:var(--violet)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ce4777;outline-offset:4px}nav{margin-top:1.5rem}nav a{display:inline-block;margin:0 1rem .5rem 0}.intro{color:var(--violet);font-size:clamp(1.15rem,3vw,1.5rem)}.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,5vw,4.5rem);align-items:center}.scene{height:360px;background:#e9e2fe;overflow:hidden;border-radius:1.5rem;display:grid;place-items:center}.phone{width:132px;height:239px;border:5px solid #353156;border-radius:24px;background:#39315f;position:relative;transform:scale(var(--zoom,1));transform-origin:50% 45%;will-change:transform}.board{position:absolute;inset:12% 10%;border-radius:9px;background:repeating-linear-gradient(90deg,#46866e 0 10px,#498b73 10px 12px)}.chip{position:absolute;top:45%;left:50%;translate:-50% -50%;width:32px;height:32px;background:#d5c5ff;border:4px solid #2e245d;box-shadow:0 0 0 3px #e9cf97}.chip:after{content:"";position:absolute;inset:3px;background:repeating-linear-gradient(45deg,#7b6ab5 0 1px,transparent 1px 3px)}.phone-scroll{min-height:76vh}.wafer-stage{background:#efe5fb;border-radius:1.5rem;min-height:305px;display:grid;place-items:center;position:relative;overflow:hidden}.wafer{width:220px;height:220px;max-width:90%;border-radius:50%;padding:0;background:repeating-linear-gradient(0deg,transparent 0 15px,#3a2e655f 15px 16px),repeating-linear-gradient(90deg,transparent 0 15px,#3a2e655f 15px 16px),conic-gradient(#ffd4b0,#a3b5ff,#88e2cc,#fdd1e9,#ffd4b0);transition:transform .4s}.wafer:hover,.wafer[aria-pressed=true]{color:var(--ink);background-color:#bca9f4;transform:scale(1.12)}.die{position:absolute;top:50%;left:50%;width:112px;height:112px;translate:-50% -50%;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 10px,#c1b4ef 10px 12px),repeating-linear-gradient(0deg,#56459a 0 15px,#dbb36e 15px 17px);border:5px solid #282040;box-shadow:0 8px 30px #30235366;opacity:0;transform:scale(.2);transition:transform .35s,opacity .25s}.wafer:hover+.die,.wafer:focus-visible+.die,.wafer[aria-pressed=true]+.die{transform:scale(1);opacity:1}figcaption{font-size:.88rem;margin-top:.65rem}.row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}.demo{background:#eee7fb;border-radius:1.45rem;padding:clamp(1.1rem,4vw,2rem)}.output{font-size:3rem;font-variant-numeric:tabular-nums;line-height:1.2}.wire{height:68px;display:flex;align-items:center;margin-bottom:.6rem}.wire span{height:4px;flex:1;background:#736495}.wire b{height:4px;width:56px;background:#736495;transform:rotate(-25deg);transform-origin:left;transition:transform .3s}.wire.on b{transform:rotate(0)}.wire.on>*{background:#168069;box-shadow:0 0 10px #39ba86}.memory{display:flex;align-items:center;flex-wrap:wrap;gap:1.2rem}.memory p{margin:0}.memory strong{display:block}.closing{font-size:1.35rem}.sources{font-size:.85rem}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:700px){.split{grid-template-columns:1fr}.phone-scroll{min-height:0}.scene{height:290px}}@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important}}
 
-#scale{border:0;background:#201737;color:#f7eeff;margin-inline:calc(50% - 50vw);padding-inline:max(18px,calc((100vw - 1040px)/2));overflow:hidden}
-#scale h2{max-width:12ch}.scale-hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:1.25rem}.scale-hero button{background:#f5c8ff;color:#241737;border:0;white-space:nowrap;font-weight:700}
-.scope{border:1px solid #8466a3;background:#150f28}.scope canvas{background:radial-gradient(ellipse at center,#3a2757,#19102b 76%);height:clamp(270px,50vw,470px)}
-#power{color:#ffc9ff;font-size:clamp(1.7rem,4vw,3.5rem);letter-spacing:-.06em;font-variant-numeric:tabular-nums;line-height:1;margin:0 0 .85rem}
-#comparison:empty{display:none}#comparison{color:#f1c1ff}.scale-fact{font-size:clamp(1.4rem,3vw,2.4rem);line-height:1.2}
+#scale{background:#f0ede5;color:#25251f;margin-inline:calc(50% - 50vw);padding-inline:max(18px,calc((100vw - 1040px)/2));overflow:hidden;border-color:#d5cfc2}
+#scale h2{font-size:clamp(2.6rem,7vw,5.5rem)}
+.exhibit-heading{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.exhibit-heading button{margin-top:.45rem;background:#e4ded1;border-color:#bcb3a2;font-size:.85rem}
+.exhibit-heading p{margin:0;font-size:.85rem;color:#56564d}
+.exhibit{margin:0}
+.exhibit canvas{display:block;width:100%;height:clamp(300px,46vw,480px);border:1px solid #b6afa0;background:#dfdacf}
+.readout{display:flex;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;flex-wrap:wrap;margin:.8rem 0 1rem}
+.readout strong{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(1.4rem,3.2vw,2rem);font-weight:400}
+.readout span,.zoom-label,.scale-note{font-size:.84rem;color:#56564d}
+.zoom-label{display:block}
+#zoom{width:100%;display:block;margin:.55rem 0 0;accent-color:#66523a;cursor:ew-resize}
+#stops{display:flex;flex-wrap:wrap;gap:.35rem .6rem;margin-top:.65rem}
+#stops button{border:1px solid transparent;background:transparent;color:#56564d;padding:.28rem .65rem;font-size:.79rem}
+#stops button[aria-pressed=true]{color:#2b281f;background:#e4ded1;border-color:#bcb3a2}
+.scale-takeaway{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(1.45rem,3vw,2.3rem);line-height:1.15;margin-top:1.6rem}
+.scale-note{margin-top:.75rem}
 .wire.on span{background:repeating-linear-gradient(90deg,#168069 0 12px,#75ecc8 12px 21px,#168069 21px 34px);animation:flow .55s linear infinite}
 @keyframes flow{to{background-position:34px 0}}
 #stored{display:block;border-radius:.3rem;width:1.5em;text-align:center;background:#dcd0f7;color:#3a286b}.capture{animation:capture .65s ease-out}
+.timing{grid-column:1/-1;margin:0;background:#f0eaf8;border:1px solid #d5cbe6;border-radius:1.25rem;padding:clamp(.55rem,2vw,1.25rem)}
+.timing svg{width:100%;display:block;overflow:visible}
+.timing text{fill:#302943;font:16px system-ui,sans-serif}
+.timing .level{fill:#6b6377;font-size:12px}
+.timing path{fill:none;stroke-width:2.25;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.timing .guides,.timing .edge{stroke:#aaa1b5;stroke-width:1;stroke-dasharray:3 4}
+.timing .edge{stroke:#766782}
+.timing figcaption{margin:.5rem .45rem 0;color:#544a63}
 @keyframes capture{0%{background:#5742ad;color:white;transform:scale(1.2)}}
-@media(max-width:600px){.scale-hero{grid-template-columns:1fr;justify-items:start}}
+
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
 </style>
 </head>
@@ -36,21 +56,19 @@
 <figure><div class="wafer-stage"><button class="wafer" type="button" aria-label="Magnify an illustrated chip on the wafer" aria-pressed="false"></button><div class="die" aria-hidden="true"></div></div><figcaption>Hover or tap to see one illustrated chip up close.</figcaption></figure>
 </section>
 <section id="scale">
-<div class="scale-hero">
-<div><h2>How small are we talking?</h2>
-<p>A nanometer (nm) is one billionth of a meter.</p></div>
-<button id="tour" type="button">Zoom from hair to 28 nm</button>
+<div class="exhibit-heading">
+<h2>How small is 28 nm?</h2>
+<div><p>1 nanometer is one billionth of a meter.</p><button id="scale-tour" type="button">Play zoom tour</button></div>
 </div>
-<div class="scope">
-<p id="power" aria-hidden="true">1× magnification</p>
-<canvas aria-label="Illustrated specimens scaled to the current field of view"></canvas>
-<label for="zoom">Zoom <output id="field" for="zoom"></output></label>
+<figure class="exhibit">
+<canvas role="img" aria-label="Microscope-style illustrations of a hair, red blood cell, bacterium and chip features, drawn to one changing scale"></canvas>
+<figcaption class="readout"><strong id="specimen" aria-live="polite">Human hair</strong><span id="dimension">≈ 80,000 nm wide</span></figcaption>
+</figure>
+<label class="zoom-label" for="zoom">Drag to zoom</label>
 <input id="zoom" type="range" min="0" max="1000" value="0">
-<div class="row" id="stops" aria-label="Jump to a specimen"></div>
-<p id="specimen" aria-live="polite"></p><p id="comparison"></p>
-
-</div>
-<p class="scale-fact">About <strong>2,850</strong> lengths of 28 nm could fit across one hair.</p>
+<div id="stops" role="group" aria-label="Jump to a scale"></div>
+<p class="scale-takeaway">A human hair is about <strong>1,330 times wider</strong> than a 60 nm feature.</p>
+<p class="scale-note">The 60 nm and 28 nm markers show example dimensions within an illustrated chip structure. “28 nm” also names a manufacturing generation. Component dimensions vary across a chip.</p>
 </section>
 <section class="split">
 <div><h2>A switch inside a chip</h2><p>A <strong>transistor</strong> is a tiny part that controls electricity. In a chip, it can act like a switch. Try flipping one to see how two states can represent a 0 or a 1.</p></div>
@@ -59,6 +77,22 @@
 <section class="split" id="memory-demo">
 <div><h2>How a chip remembers</h2><p>Switches can work together to make a <strong>D flip-flop</strong>. It remembers one bit, a 0 or a 1. I’ve been designing one in my Digital VLSI class.</p><p>Pick 1. The stored value stays at 0 until you press <strong>Clock Pulse</strong>. Now pick 0 and see what happens.</p></div>
 <div class="demo"><div class="memory"><div><strong>Input</strong><div class="row" id="bits"><button aria-pressed="true">0</button><button aria-pressed="false">1</button></div></div><p><strong>Stored value</strong><output class="output" id="stored" aria-live="polite">0</output></p></div><button class="primary" id="pulse">Clock Pulse</button><p id="pulse-status" role="status"></p></div>
+<figure class="timing">
+<svg viewBox="0 0 560 154" role="img" aria-label="Timing diagram for input, clock and stored bit" id="timing">
+<path class="guides" d="M112 17H544 M112 39H544 M112 63H544 M112 85H544 M112 109H544 M112 131H544"/>
+<text x="8" y="34">Input</text>
+<text x="8" y="80">Clock</text>
+<text x="8" y="126">Stored bit</text>
+<text class="level" x="94" y="21">1</text><text class="level" x="94" y="43">0</text>
+<text class="level" x="94" y="67">1</text><text class="level" x="94" y="89">0</text>
+<text class="level" x="94" y="113">1</text><text class="level" x="94" y="135">0</text>
+<path class="edge" id="clock-edge"/>
+<path id="input-wave" stroke="#6543ab"/>
+<path id="clock-wave" stroke="#86522b"/>
+<path id="stored-wave" stroke="#24745c"/>
+</svg>
+<figcaption>The stored bit copies the input when the clock jumps from 0 to 1. Time moves left to right.</figcaption>
+</figure>
 </section>
 <footer><p class="closing">Something as simple as remembering a single 0 or 1 requires an extraordinary amount of microscopic engineering.</p><p><a href="../day-25-art-of-engineering/">Continue to Circuit Design as Art →</a></p><p class="sources"><a href="https://www.tsmc.com/english/dedicatedFoundry/technology/logic/l_28nm">TSMC’s 28 nm technology</a> · <a href="https://www.nist.gov/system/files/documents/2017/05/09/doe_scale_of_things_chart.pdf">NIST’s scale chart</a></p></footer>
 </main>
@@ -81,157 +115,281 @@ select('.wafer').onclick = event => {
 };
 
 const specimens = [
-  {name:'Human hair',size:80000,color:'#e7bc8d',description:'≈ 80,000 nm wide'},
-  {name:'Red blood cell',size:8000,color:'#ff7e94',description:'≈ 8,000 nm across'},
-  {name:'Bacterium',size:1500,color:'#a3e3b4',description:'≈ 1,000–2,000 nm long'},
-  {name:'60 nm feature',size:60,color:'#d6b7ff',description:'60 nm in this illustration'},
-  {name:'28 nm marker',size:28,color:'#a0cbff',description:'28 nm between the end ticks'}
+  {name:'Human hair', label:'Hair', size:80000, dimension:'≈ 80,000 nm wide'},
+  {name:'Red blood cell', label:'Blood cell', size:7500, dimension:'≈ 7,500 nm across'},
+  {name:'Bacterium', label:'Bacterium', size:1500, dimension:'≈ 1,500 nm long'},
+  {name:'60 nm feature', label:'60 nm', size:60, dimension:'Width of the highlighted strip'},
+  {name:'28 nm length scale', label:'28 nm', size:28, dimension:'Width of the highlighted contact'}
 ];
-const canvas = select('canvas');
+const canvas = select('.exhibit canvas');
 const ctx = canvas.getContext('2d');
 const slider = select('#zoom');
-const minField = 47;
-const maxField = 135000;
-const logRange = Math.log(maxField / minField);
-let position = 0;
-let frame;
-let active = -1;
-let touring = false;
-const tour = select('#tour');
-const positionFor = item => Math.min(1000, Math.round(1000 * Math.log(maxField / (item.size / .60)) / logRange));
-function stopTour() {
-  touring = false;
-  tour.textContent = 'Zoom from hair to 28 nm';
-  cancelAnimationFrame(frame);
+const fullField = 190000;
+const zoomSpan = Math.log(fullField / 59);
+const stopAt = size => Math.log(fullField / (size * fullField / 80000)) / zoomSpan;
+const stops = specimens.map(({size}) => stopAt(size));
+const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+const smooth = x => x * x * (3 - 2 * x);
+const noise = n => {
+  const value = Math.sin(n * 91.327 + 13.31) * 43758.5453;
+  return value - Math.floor(value);
+};
+
+function ellipse(x, y, rx, ry, fill) {
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, 0, 0, 2 * Math.PI);
+  ctx.fillStyle = fill;
+  ctx.fill();
 }
-const fmt = n => new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(n);
-const buttons = specimens.map((item,index) => {
+
+function hair(d, w, h) {
+  const r = d / 2;
+  const left = -Math.max(w, d * 2);
+  const right = Math.max(w, d * 2);
+  ctx.save();
+  const shade = ctx.createLinearGradient(-r, 0, r, 0);
+  [[0,'#28241c'],[.14,'#4a382b'],[.32,'#9b7555'],[.45,'#b9916d'],[.58,'#73553d'],[.82,'#493629'],[1,'#241d17']]
+    .forEach(([at,color]) => shade.addColorStop(at,color));
+  ctx.beginPath();
+  ctx.rect(-r, left, d, right - left);
+  ctx.clip();
+  ctx.fillStyle = shade;
+  ctx.fillRect(-r, left, d, right - left);
+  for (let i = 0; i < 145; i++) {
+    const x = (noise(i) - .5) * d;
+    ctx.strokeStyle = i % 2 ? '#efc29b20' : '#21160e32';
+    ctx.lineWidth = Math.max(.35, d * .002);
+    ctx.beginPath(); ctx.moveTo(x, -h); ctx.lineTo(x + d * .017, h); ctx.stroke();
+  }
+  const spacing = d * .10;
+  for (let i = -Math.ceil(h / spacing); i <= Math.ceil(h / spacing); i++) {
+    const y = i * spacing;
+    ctx.beginPath();
+    ctx.moveTo(-r, y - d * .08);
+    ctx.bezierCurveTo(-r * .48, y + d * .04, r * .31, y + d * .12, r, y - d * .015);
+    ctx.lineWidth = Math.max(.6, d * .005);
+    ctx.strokeStyle = '#291c1555'; ctx.stroke();
+    ctx.translate(0, -d * .006);
+    ctx.strokeStyle = '#e3b99544'; ctx.stroke();
+    ctx.translate(0, d * .006);
+  }
+  ctx.restore();
+}
+
+function cell(d) {
+  const r = d / 2;
+  const shade = ctx.createRadialGradient(-r*.16,-r*.22,r*.08,0,0,r);
+  [[0,'#762a25'],[.24,'#9f3a35'],[.49,'#d58067'],[.66,'#c36550'],[.84,'#a34639'],[1,'#562720']]
+    .forEach(([at,color]) => shade.addColorStop(at,color));
+  ellipse(0,0,r,r,shade);
+  ctx.save();
+  ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.clip();
+  for (let i = 0; i < 1100; i++) {
+    const angle = noise(i + 1200) * Math.PI * 2;
+    const distance = Math.sqrt(noise(i + 3400)) * r;
+    ellipse(Math.cos(angle)*distance,Math.sin(angle)*distance,r*.006,r*.004,i%2?'#ffc6a323':'#50170f25');
+  }
+  ctx.restore();
+}
+
+function bacterium(d) {
+  const radius = d * .18;
+  const shade = ctx.createLinearGradient(0,-radius,0,radius);
+  [[0,'#546359'],[.2,'#8d9c7f'],[.42,'#bdc5a2'],[.65,'#8a967c'],[1,'#4b5a51']]
+    .forEach(([at,color]) => shade.addColorStop(at,color));
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(-d/2,-radius,d,radius*2,radius); ctx.clip();
+  ctx.fillStyle = shade;
+  ctx.fillRect(-d/2,-radius,d,radius*2);
+  for (let i = 0; i < 850; i++) {
+    ellipse((noise(i)-.5)*d,(noise(i+1000)-.5)*radius*2,d*.005,d*.003,i%2?'#e9f3c83b':'#34453c32');
+  }
+  ctx.restore();
+}
+
+function chip(scale, width, height) {
+  ctx.save();
+  ctx.scale(scale,scale);
+  const extent = Math.min(1200, Math.max(240, width / scale));
+  const depth = Math.min(1200, Math.max(125, height / scale));
+  ctx.fillStyle = '#303b3a';
+  ctx.fillRect(-extent,-depth,2*extent,2*depth);
+  for (let col = -5; col <= 5; col++) {
+    const x = col * 116;
+    const groove = ctx.createLinearGradient(x-30,0,x+30,0);
+    [[0,'#424239'],[.04,'#dec798'],[.15,'#b29968'],[.82,'#aa9063'],[.98,'#645238'],[1,'#403b31']]
+      .forEach(([at,color]) => groove.addColorStop(at,color));
+    ctx.fillStyle = groove;
+    ctx.fillRect(x-30,-depth,60,2*depth);
+    for (let row = -5; row <= 5; row++) {
+      const y = row * 72;
+      ctx.fillStyle = '#111d1c';
+      ctx.fillRect(x-18,y-16,36,32);
+      ctx.fillStyle = '#e4e0c4';
+      ctx.fillRect(x-14,y-12,28,24);
+      ctx.fillStyle = '#b4ab8b';
+      ctx.fillRect(x-12,y-10,24,20);
+    }
+  }
+  for (let i = 0; i < 2200; i++) {
+    ctx.fillStyle = i % 2 ? '#ffebc51d' : '#17211e29';
+    ctx.fillRect((noise(i)-.5)*extent*2,(noise(i+2500)-.5)*depth*2,1,.5);
+  }
+  ctx.restore();
+}
+
+function bracket(x, y, length, label, dark = false) {
+  if (length < 22) return;
+  ctx.save();
+  ctx.strokeStyle = ctx.fillStyle = dark ? '#29251d' : '#fff4d8';
+  ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  ctx.moveTo(x,y-5); ctx.lineTo(x,y+5);
+  ctx.moveTo(x,y); ctx.lineTo(x+length,y);
+  ctx.moveTo(x+length,y-5); ctx.lineTo(x+length,y+5);
+  ctx.stroke();
+  ctx.font = '12px system-ui';
+  ctx.textAlign = 'center';
+  ctx.fillText(label,x + length/2,y - 11);
+  ctx.restore();
+}
+
+let zoom = 0;
+let animation;
+let currentStage = -1;
+const buttons = specimens.map((specimen, index) => {
   const button = document.createElement('button');
-  button.textContent = item.name;
-  button.onclick = () => { stopTour(); zoomTo(positionFor(item)); };
+  button.type = 'button';
+  button.textContent = specimen.label;
+  button.onclick = () => {
+    stopTour();
+    moveTo(stops[index]);
+  };
   select('#stops').append(button);
   return button;
 });
+
 function render() {
-  const field = maxField * Math.exp(-logRange * position / 1000);
-  const {width:w,height:h} = canvas.getBoundingClientRect();
-  const ratio = Math.min(devicePixelRatio,2);
-  if (canvas.width !== Math.round(w*ratio) || canvas.height !== Math.round(h*ratio)) {
-    canvas.width = Math.round(w*ratio);
-    canvas.height = Math.round(h*ratio);
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  const pixelRatio = Math.min(devicePixelRatio || 1, 2);
+  if (canvas.width !== Math.round(w * pixelRatio) || canvas.height !== Math.round(h * pixelRatio)) {
+    canvas.width = Math.round(w * pixelRatio);
+    canvas.height = Math.round(h * pixelRatio);
   }
-  ctx.setTransform(ratio,0,0,ratio,0,0);
-  ctx.clearRect(0,0,w,h);
-  const pixelsPerNm = w / field;
-  const index = specimens.reduce((best,item,i) =>
-    Math.abs(Math.log(item.size / (field*.60))) < Math.abs(Math.log(specimens[best].size / (field*.60))) ? i : best,0);
-  const item = specimens[index];
-  if (index !== active) {
-    active = index;
-    buttons.forEach((button,i) => button.setAttribute('aria-pressed',i===index));
-    select('#specimen').textContent = item.name + ' · ' + item.description;
-    select('#comparison').textContent = index === 0 ? '' :
-      'About ' + fmt(Math.round(specimens[0].size / item.size)) + ' of these lengths fit across the hair.';
+  ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+  const px = w / (fullField * Math.exp(-zoom * zoomSpan));
+  let stage = stops.findLastIndex(stop => stop <= zoom + .0005);
+  stage = Math.max(0,stage);
+  const mix = stage < 3 ? smooth(clamp((zoom - stops[stage])/(stops[stage+1]-stops[stage]) * 2 - 1)) : 0;
+  const displayed = mix >= .5 ? stage + 1 : stage;
+  if (displayed !== currentStage) {
+    currentStage = displayed;
+    select('#specimen').textContent = specimens[displayed].name;
+    select('#dimension').textContent = specimens[displayed].dimension;
+    buttons.forEach((button,index) => button.setAttribute('aria-pressed',index === displayed));
+    slider.setAttribute('aria-valuetext',specimens[displayed].name);
   }
-  select('#field').textContent = '· ' + fmt(field) + ' nm across';
-  select('#power').textContent = fmt(maxField / field) + '× magnification';
-  slider.setAttribute('aria-valuetext',fmt(field)+' nanometers across');
-  const size = item.size * pixelsPerNm;
-  const x = w / 2, y = h * .44;
-  ctx.fillStyle = item.color;
-  ctx.strokeStyle = item.color;
-  ctx.lineWidth = 2;
-  ctx.shadowColor = item.color;
-  ctx.shadowBlur = 20;
-  if (index === 0) {
-    ctx.fillRect(x-size/2,0,size,h*.80);
-    ctx.strokeStyle='#9e654e';
-    for (let i=0;i<8;i++) {
-      ctx.beginPath();
-      ctx.moveTo(x-size/2,i*h*.105);
-      ctx.quadraticCurveTo(x,i*h*.105+16,x+size/2,i*h*.105);
-      ctx.stroke();
+  const background = ctx.createRadialGradient(w*.44,h*.38,0,w*.50,h*.48,w*.75);
+  background.addColorStop(0,'#f4eee0');
+  background.addColorStop(1,'#bcb7ad');
+  ctx.fillStyle = background; ctx.fillRect(0,0,w,h);
+  for (let i = 0; i < 2000; i++) {
+    ctx.fillStyle = i%2 ? '#695a4311' : '#fff9e62b';
+    ctx.fillRect(noise(i)*w,noise(i+2200)*h,1,1);
+  }
+  const draw = (index, opacity, x, y, comparison = false) => {
+    if (opacity <= 0) return;
+    const d = specimens[index].size * px;
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    ctx.translate(x,y);
+    if (index === 0) hair(d,w,h);
+    if (index === 1) cell(d);
+    if (index === 2) bacterium(d);
+    if (index >= 3 && comparison) {
+      ctx.fillStyle = '#a98c56';
+      ctx.fillRect(-30*px,-12*px,60*px,24*px);
+    } else if (index >= 3) {
+      chip(px,w,h);
+      bracket(-30*px,-31*px,60*px,'60 nm');
+      bracket(-14*px,24*px,28*px,'28 nm');
     }
-  } else if (index === 1) {
-    const gradient = ctx.createRadialGradient(x,y,0,x,y,size/2);
-    gradient.addColorStop(0,'#912447');
-    gradient.addColorStop(.65,'#ff9cac');
-    gradient.addColorStop(1,'#c94265');
-    ctx.fillStyle=gradient;
-    ctx.beginPath();
-    ctx.arc(x,y,size/2,0,2*Math.PI);
-    ctx.fill();
-  } else if (index === 2) {
-    ctx.beginPath();
-    ctx.roundRect(x-size/2,y-size*.17,size,size*.34,size*.17);
-    ctx.fill();
-    ctx.fillStyle='#418564';
-    for(let i=0;i<9;i++) {
-      ctx.beginPath();
-      ctx.arc(x+size*(i/11-.36),y+Math.sin(i*2)*size*.09,size*.014,0,2*Math.PI);
-      ctx.fill();
-    }
-  } else if (index === 3) {
-    ctx.fillRect(x-size/2,y-size*.21,size,size*.42);
+    ctx.restore();
+  };
+  if (stage < 3) {
+    draw(stage,1-mix,w*.39,h*.47);
+    const nextX = w * (.77 - mix * (stage === 2 ? .27 : .38));
+    draw(stage+1,stage === 2 ? mix : .92 + .08 * mix,nextX,h*.47,stage === 2 && mix < .44);
+    const d = specimens[stage+1].size * px;
+    if (mix < .18 && d > 8) bracket(nextX-d/2,h*.47+Math.max(32,d*.56),d,'',true);
   } else {
-    ruler(x-size/2,y,size,14);
+    draw(stage,1,w*.5,h*.47);
   }
-  ctx.shadowBlur = 0;
-  const desired = field*.22;
-  const decade = 10**Math.floor(Math.log10(desired));
-  const scale = [5,2,1].find(n => n*decade <= desired)*decade;
-  ctx.strokeStyle='#e6d6ff';
-  ctx.fillStyle='#e6d6ff';
-  ctx.font='13px monospace';
-  ruler(17,h-32,scale*pixelsPerNm,5);
-  ctx.fillText(fmt(scale)+' nm',17,h-12);
+
+  const ideal = 96 / px;
+  const magnitude = 10 ** Math.floor(Math.log10(ideal));
+  const ruler = (ideal/magnitude >= 5 ? 5 : ideal/magnitude >= 2 ? 2 : 1) * magnitude;
+  const rulerLabel = ruler >= 1000 ? (ruler/1000)+' µm' : ruler+' nm';
+  ctx.fillStyle = '#f0ede5e8';
+  ctx.fillRect(12,h-48,Math.max(59,ruler*px+16),40);
+  ctx.fillStyle = ctx.strokeStyle = '#29251d';
+  ctx.font = '12px system-ui';
+  ctx.fillText(rulerLabel,20,h-29);
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(20,h-22); ctx.lineTo(20,h-15); ctx.moveTo(20,h-18);
+  ctx.lineTo(20+ruler*px,h-18); ctx.moveTo(20+ruler*px,h-22); ctx.lineTo(20+ruler*px,h-15); ctx.stroke();
 }
-function ruler(x,y,width,tick) {
-  ctx.beginPath();
-  ctx.moveTo(x,y-tick);ctx.lineTo(x,y+tick);
-  ctx.moveTo(x,y);ctx.lineTo(x+width,y);
-  ctx.moveTo(x+width,y-tick);ctx.lineTo(x+width,y+tick);
-  ctx.stroke();
-}
-function zoomTo(target) {
-  cancelAnimationFrame(frame);
-  slider.value=target;
-  const start=position;
-  const time=performance.now();
-  function step(now) {
-    const t=reduce.matches?1:Math.min(1,(now-time)/520);
-    position=start+(target-start)*(1-(1-t)**3);
-    render();
-    if(t<1) frame=requestAnimationFrame(step);
-  }
-  frame=requestAnimationFrame(step);
-}
-slider.oninput=()=>{stopTour();position=Number(slider.value);render();};
-tour.onclick = () => {
-  if (touring) { stopTour(); return; }
-  if (reduce.matches) { zoomTo(1000); return; }
-  cancelAnimationFrame(frame);
-  touring = true;
-  tour.textContent = 'Stop zoom';
-  const stops = [0,...specimens.slice(1).map(positionFor)];
-  let stage = 0;
-  let started = performance.now();
+
+function moveTo(target, onArrival) {
+  cancelAnimationFrame(animation);
+  const from = zoom;
+  const start = performance.now();
+  const duration = reduce.matches || target === from ? 0 : 400 + 1500 * Math.abs(target - from);
   function advance(now) {
-    const elapsed = now - started;
-    const t = Math.max(0, Math.min(1, (elapsed - 570) / 920));
-    const from = stops[stage], to = stops[stage+1];
-    position = from + (to-from) * (t*t*(3-2*t));
-    slider.value = Math.round(position);
+    const elapsed = duration ? clamp((now - start) / duration) : 1;
+    zoom = from + (target - from) * smooth(elapsed);
+    slider.value = Math.round(zoom * 1000);
     render();
-    if (t === 1) {
-      stage++;
-      started = now;
-      if (stage === stops.length-1) { stopTour(); return; }
-    }
-    frame = requestAnimationFrame(advance);
+    if (elapsed < 1) animation = requestAnimationFrame(advance);
+    else onArrival?.();
   }
-  frame = requestAnimationFrame(advance);
+  animation = requestAnimationFrame(advance);
+}
+const tourButton = select('#scale-tour');
+let tourPlaying = false;
+let tourPause;
+function stopTour() {
+  tourPlaying = false;
+  clearTimeout(tourPause);
+  cancelAnimationFrame(animation);
+  tourButton.textContent = 'Play zoom tour';
+}
+
+function visitStop(index) {
+  moveTo(stops[index], () => {
+    tourPause = setTimeout(() => {
+      if (index + 1 === stops.length) stopTour();
+      else visitStop(index + 1);
+    }, 1600);
+  });
+}
+
+tourButton.onclick = () => {
+  if (tourPlaying) {
+    stopTour();
+    return;
+  }
+  tourPlaying = true;
+  tourButton.textContent = 'Stop zoom tour';
+  visitStop(0);
 };
+
+slider.addEventListener('input', () => {
+  stopTour();
+  zoom = Number(slider.value) / 1000;
+  render();
+});
 new ResizeObserver(render).observe(canvas);
 render();
 
@@ -244,12 +402,51 @@ select('#switch').onclick = event => {
   select('#switch-value').textContent=closed?'1':'0';
 };
 let input='0';
+let storedBit='0';
+const history = [];
+const visibleEvents = 6;
+
+function drawTiming() {
+  const start = 112, end = 544;
+  const width = (end - start) / (visibleEvents + 1);
+  const base = [39,85,131];
+  const initial = history[0]?.before ?? ['0','0','0'];
+  const paths = base.map((y,index) => 'M' + start + ' ' + (y - 22 * Number(initial[index])));
+  let lastEdge = '';
+  history.forEach((event,index) => {
+    const x = start + width * (index + 1.5 + visibleEvents - history.length);
+    paths.forEach((_,channel) => {
+      if (event.before[channel] !== event.after[channel]) {
+        paths[channel] += 'H' + x + 'V' + (base[channel] - 22 * Number(event.after[channel]));
+      }
+    });
+    if (event.pulse) {
+      paths[1] += 'H' + x + 'V63H' + (x + width * .38) + 'V85';
+      lastEdge = 'M' + x + ' 9V140';
+    }
+  });
+  ['#input-wave','#clock-wave','#stored-wave'].forEach((id,index) => {
+    select(id).setAttribute('d',paths[index] + 'H' + end);
+  });
+  select('#clock-edge').setAttribute('d',lastEdge);
+  select('#timing').setAttribute('aria-label','Timing diagram. Input ' + input + ', clock 0, stored bit ' + storedBit + '.');
+}
+
+function recordTiming(nextInput, nextStored, pulse) {
+  history.push({before:[input,'0',storedBit],after:[nextInput,'0',nextStored],pulse});
+  if (history.length > visibleEvents) history.shift();
+  input = nextInput;
+  storedBit = nextStored;
+  drawTiming();
+}
+drawTiming();
 document.querySelectorAll('#bits button').forEach(button => button.onclick=()=>{
-  input=button.textContent;
+  if (button.textContent !== input) recordTiming(button.textContent,storedBit,false);
   document.querySelectorAll('#bits button').forEach(choice=>choice.setAttribute('aria-pressed',choice===button));
   select('#pulse-status').textContent='';
 });
 select('#pulse').onclick=()=>{
+  recordTiming(input,input,true);
   const stored = select('#stored');
   stored.textContent=input;
   stored.classList.remove('capture');

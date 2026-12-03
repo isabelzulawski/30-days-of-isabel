@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>shelf cat</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#2d2821;font-family:Georgia,serif}main{height:100dvh;display:grid;grid-template-rows:auto 1fr auto;padding:24px clamp(20px,5vw,70px);overflow:hidden}header{display:flex;align-items:baseline;gap:18px}h1{font-size:clamp(30px,5vw,52px);font-weight:400;margin:0;letter-spacing:-.045em}small,footer,button{font:12px system-ui;color:#695d50}canvas{width:100%;height:100%;min-height:0;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}footer{display:flex;justify-content:space-between;align-items:center}button{background:white;border:1px solid #ded7ce;border-radius:50px;padding:9px 14px;cursor:pointer}
+[hidden]{display:none!important}header{flex-wrap:wrap}nav{display:flex;gap:8px;margin-left:auto}nav button[aria-pressed="true"]{background:#2d2821;color:white;border-color:#2d2821}
+.gallery{min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:24px 0;align-content:start}
+.gallery img{display:block;width:100%;height:auto}
+@media(max-width:540px){.gallery{grid-template-columns:1fr}}
+</style>
+<main><header><h1>shelf cat</h1><small>3D study</small><nav aria-label="Views"><button data-view="original" aria-pressed="true">3D print model</button><button data-view="approximation" aria-pressed="false">first render</button><button data-view="photos" aria-pressed="false">real print</button></nav></header><canvas id="original" tabindex="0" aria-label="Original cat model. Drag or use arrow keys to rotate."></canvas><canvas id="approximation" hidden tabindex="0" aria-label="Gold shelf cat. Drag or use arrow keys to rotate."></canvas><section id="photos" class="gallery" aria-label="Photos of the real print" hidden>
+  <img src="photos/4213.jpeg" alt="Front view of the gold cat held in a hand" loading="lazy">
+  <img src="photos/4215.jpeg" alt="Gold cat posed on the edge of a box" loading="lazy">
+  <img src="photos/4216.jpeg" alt="Close side view of the cat’s paws hanging over the box" loading="lazy">
+  <img src="photos/4214.jpeg" alt="Overhead view of the cat and its curled tail" loading="lazy">
+</section><footer id="original-controls"><span id="original-hint">drag to rotate</span><button id="reset-original">reset view</button></footer><footer id="approximation-controls" hidden><span id="hint">drag to rotate</span><button id="reset-approximation">reset view</button></footer></main>
+<script>
+const canvas=document.querySelector('#approximation');
+const gl=canvas.getContext('webgl',{antialias:false});
+function start(){
+ const vertex=`attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
+ const fragment=`
+ precision highp float;
+ uniform vec2 res, orbit;
+ uniform float zoom;
+ float blend(float a,float b,float k){
+   float h=clamp(.5+.5*(b-a)/k,0.,1.);
+   return mix(b,a,h)-k*h*(1.-h);
+ }
+ float egg(vec3 p,vec3 r){return (length(p/r)-1.)*min(r.x,min(r.y,r.z));}
+ float tube(vec3 p,vec3 a,vec3 b,float ra,float rb){
+   vec3 v=b-a;float t=clamp(dot(p-a,v)/dot(v,v),0.,1.);
+   return length(p-a-v*t)-mix(ra,rb,t);
+ }
+ float cat(vec3 p){
+   float d=egg(p-vec3(.055,.055,-.29),vec3(.67,.48,.89));
+   d=blend(d,egg(p-vec3(.025,.035,.42),vec3(.53,.38,.51)),.19);
+   d=blend(d,egg(p-vec3(.39,-.09,-.28),vec3(.28,.32,.59)),.14);
+   // The shelf edge runs along Z. The paws on the +X side hang over it.
+   float fore=tube(p,vec3(.23,-.07,.49),vec3(.45,-.20,.59),.20,.127);
+   fore=blend(fore,tube(p,vec3(.45,-.20,.59),vec3(.46,-.66,.62),.127,.086),.09);
+   float hind=tube(p,vec3(.28,.005,-.70),vec3(.48,-.24,-.77),.29,.16);
+   hind=blend(hind,tube(p,vec3(.48,-.24,-.77),vec3(.47,-.61,-.81),.16,.087),.09);
+   float restingFore=tube(p,vec3(-.29,.035,.48),vec3(-.76,-.14,.68),.18,.092);
+   float restingHind=tube(p,vec3(-.31,.045,-.70),vec3(-.72,-.135,-.90),.22,.099);
+   d=blend(d,min(min(fore,hind),min(restingFore,restingHind)),.16);
+
+   vec3 face=p+vec3(0.,.085,0.);
+   vec3 q=vec3(abs(face.x),face.y,face.z);
+   float head=egg(face-vec3(0.,.08,.91),vec3(.405,.34,.34));
+   float ear=tube(q,vec3(.225,.235,.91),vec3(.384,.462,.89),.155,.028);
+   head=blend(head,ear,.09);
+   head=blend(head,egg(q-vec3(.135,-.025,1.173),vec3(.175,.125,.14)),.055);
+   head=blend(head,egg(face-vec3(0.,.03,1.285),vec3(.079,.054,.044)),.028);
+   float eye=egg(q-vec3(.167,.123,1.224),vec3(.087,.045,.063));
+   head=max(head,-eye);
+   d=blend(d,head,.095);
+   float shelf=max(p.x-.30,p.y+.24);
+   d=max(d,-shelf);
+   // A cubic centerline keeps the curl tangent continuous from root to tip.
+   vec3 root=vec3(0.,.08,-.96);
+   vec3 controlA=vec3(-.10,.08,-1.65);
+   vec3 controlB=vec3(.69,-.37,-1.94);
+   vec3 tip=vec3(.70,-.17,-1.40);
+   float tail=10.;
+   vec3 previous=root;
+   for(int i=1;i<=16;i++){
+     float t=float(i)/16., u=1.-t;
+     vec3 point=u*u*u*root+3.*u*u*t*controlA+3.*u*t*t*controlB+t*t*t*tip;
+     tail=min(tail,tube(p,previous,point,mix(.123,.051,t-.0625),mix(.123,.051,t)));
+     previous=point;
+   }
+   return blend(d,tail,.10);
+ }
+ void main(){
+   vec2 uv=(gl_FragCoord.xy-.5*res)/min(res.x,res.y);
+   vec3 view=vec3(sin(orbit.x)*cos(orbit.y),sin(orbit.y),cos(orbit.x)*cos(orbit.y));
+   vec3 right=normalize(cross(vec3(0.,1.,0.),view)),up=cross(view,right);
+   vec3 o=view*5.+(right*uv.x+up*uv.y)*zoom;
+   float t=0.;float hit=0.;
+   for(int i=0;i<150;i++){
+     float d=cat(o-view*t);
+     if(d<.0014){hit=1.;break;}
+     t+=d*.88;
+     if(t>8.)break;
+   }
+   if(hit<.5){gl_FragColor=vec4(1.);return;}
+   vec3 p=o-view*t;vec2 e=vec2(.002,0.);
+   vec3 n=normalize(vec3(cat(p+e.xyy)-cat(p-e.xyy),cat(p+e.yxy)-cat(p-e.yxy),cat(p+e.yyx)-cat(p-e.yyx)));
+   float layers=sin(p.y*320.+sin(p.z*8.)*.18);
+   n=normalize(n+vec3(0.,layers*.085,0.));
+   vec3 l=normalize(vec3(-.65,.95,.7));
+   float diffuse=max(0.,dot(n,l));
+   float sheen=pow(max(0.,dot(n,normalize(l+view))),19.);
+   float fill=max(0.,dot(n,normalize(vec3(.8,.35,-.7))));
+   vec3 gold=vec3(.72,.53,.29)*(.52+.50*diffuse+.23*fill)+vec3(1.,.89,.62)*sheen*.43;
+   gl_FragColor=vec4(gold,1.);
+ }`;
+ function compile(type,source){
+   const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);
+   if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(shader));
+   return shader;
+ }
+ const program=gl.createProgram();
+ gl.attachShader(program,compile(gl.VERTEX_SHADER,vertex));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);
+ const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const a=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+ const size=gl.getUniformLocation(program,'res'), angle=gl.getUniformLocation(program,'orbit'), lens=gl.getUniformLocation(program,'zoom');
+ let yaw=1.03,pitch=.62,zoom=3.55,drag,frame;
+ const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+ function render(){
+   const scale=Math.min(devicePixelRatio,1.5,1050/Math.max(canvas.clientWidth,canvas.clientHeight));
+   const w=Math.max(1,Math.round(canvas.clientWidth*scale)),h=Math.max(1,Math.round(canvas.clientHeight*scale));
+   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+   if(canvas.hidden)return;
+   gl.viewport(0,0,w,h);gl.uniform2f(size,w,h);gl.uniform2f(angle,yaw,pitch);gl.uniform1f(lens,zoom);gl.drawArrays(gl.TRIANGLES,0,3);
+ }
+ function redraw(){cancelAnimationFrame(frame);frame=requestAnimationFrame(render);}
+ canvas.onpointerdown=e=>{if(!e.isPrimary)return;canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];};
+ canvas.onpointermove=e=>{if(!drag||!e.isPrimary)return;yaw-=(e.clientX-drag[0])*.012;pitch=clamp(pitch+(e.clientY-drag[1])*.012,-1.54,1.54);drag=[e.clientX,e.clientY];redraw();};
+ canvas.onlostpointercapture=()=>{drag=null;};
+ canvas.onkeydown=e=>{
+   const step={ArrowLeft:[.18,0],ArrowRight:[-.18,0],ArrowUp:[0,.15],ArrowDown:[0,-.15]}[e.key];
+   if(!step)return;e.preventDefault();yaw+=step[0];pitch=clamp(pitch+step[1],-1.54,1.54);redraw();
+ };
+ canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(e.deltaY*.001),2.6,6);redraw();},{passive:false});
+ document.querySelector('#reset-approximation').onclick=()=>{yaw=1.03;pitch=.62;zoom=3.55;redraw();};
+ new ResizeObserver(redraw).observe(canvas);redraw();
+}
+try{if(!gl)throw new Error('WebGL unavailable');start();}catch(error){document.querySelector('#hint').textContent='This viewer needs WebGL.';console.error(error);}
+</script>
+<script src="fat-cat-data.js"></script>
+<script src="stl-viewer.js"></script>
+</html>

@@ -1,0 +1,13 @@
+@font-face{font-family:'Isabel Hand';src:url('../fonts/isabel-hand.woff2?v=3') format('woff2');font-display:swap}
+html[data-portfolio-day]{scroll-padding-top:64px}
+html[data-portfolio-day] body{padding-top:calc(48px + env(safe-area-inset-top,0px))!important;box-sizing:border-box}
+html[data-portfolio-day] :target{scroll-margin-top:64px}
+html[data-portfolio-day="15"] main{height:calc(100dvh - 48px)}
+html[data-portfolio-day="16"] main{height:calc(100dvh - 48px)}
+html[data-portfolio-day="22"] body>header{top:48px}
+html[data-portfolio-day="22"] body>canvas{top:48px;height:calc(100% - 48px)}
+html[data-portfolio-day="29"] canvas#view{height:calc(100dvh - 48px)}
+html[data-portfolio-day="29"] header.projection-header{top:calc(48px + 4vh)}
+html[data-portfolio-day="29"] body>a[href="watch.html"]{top:58px!important}
+html[data-portfolio-day="19"] .still{top:48px;min-height:calc(100svh - 48px)}
+@media(max-width:600px){html[data-portfolio-day="29"] body>a[href="watch.html"]{top:calc(48px + 1vh)!important;font-size:12px!important}}

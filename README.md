@@ -1,104 +1,69 @@
 # 30 days of isabel
 
-An explorable sketchbook for October 23–November 21, 2026, with Isabel’s own handwriting font, drawings, and daily entries.
+A finished portfolio of thirty experiments, October 23–November 21, 2026. The floating paper field, original handwriting font, drawings, colors, project artwork, and daily descriptions are retained. A separate **Refined Works** section reserves six spaces for the final submission.
 
-## Run locally
+- **Website:** https://isabelzulawski.github.io/30-days-of-isabel/
+- **Refined Works:** https://isabelzulawski.github.io/30-days-of-isabel/refined/
+- **Repository:** https://github.com/isabelzulawski/30-days-of-isabel
 
-From this directory run `python3 -m http.server 8000`, then open http://localhost:8000. No build or dependencies are required.
+## Run and check
 
-## Saved entry
+No build or dependency installation is needed for the public portfolio:
 
-The exported Day 1 “digital portfolio” and Day 2 “isabel.fm” entries and their original screenshots are included in `entries/`. `entries.js` loads these as initial content. Existing browser edits take precedence. Future edits and uploads stay in that browser until exported; they do not automatically sync to GitHub. Use the notebook menu’s **export entries** control for backups.
+```sh
+python3 -m http.server 8000
+node scripts/check-portfolio.cjs
+node scripts/check-refined.cjs
+```
 
-## Files
+Open http://localhost:8000. Serve this directory itself, or mount it under any subdirectory; navigation and asset paths are relative. GitHub Pages serves `main` at the repository root. `.nojekyll` preserves the static files.
 
-- `index.html`: site layout, styles, and interactions
-- `assets/`: original hand-drawn vector assets
-- `fonts/`: Isabel Hand TTF and web font
-- `entries/entries.json`: saved entry snapshot
-- `entries.js`: browser-ready version of the snapshot
+## Structure
 
-Live site: https://isabelzulawski.github.io/30-days-of-isabel/
+| Location | Purpose |
+| --- | --- |
+| `index.html` | Original paper field, calendar, and read-only day details |
+| `entries.js` | Canonical descriptions, preview images, project URLs, and video links for all 30 days |
+| `entries/entries.json` | Matching content snapshot, retained in the repository |
+| `entries/` | Every day’s preview image |
+| `assets/portfolio.css`, `assets/portfolio.js` | Landing-page styles and behavior |
+| `assets/projects.js` | Ordered day-to-folder mapping for shared navigation |
+| `assets/project-navigation.*` | Back-to-day, calendar, previous-day, and next-day links; isolated from experiment styles with Shadow DOM |
+| `assets/`, `fonts/` | Original hand-drawn artwork and Isabel’s handwriting font |
+| `day-*/` | Original individual projects, their source, and documentation |
+| `sound-lab/` | Working sound controls linked from Day 17 |
+| `refined/` | Six selection slots and one reusable project-detail template |
+| `scripts/check-portfolio.cjs` | Dependency-free checks of routes, assets, content, previews, syntax, and data |
 
-## Day 2 — isabel.fm
+Folder names sometimes retain an earlier assignment number. **`entries.js` and `assets/projects.js` are authoritative for the current day order**, especially Day 22 (tea), Day 26 (mini MSG), Day 28 (light garden), and Day 29 (Knicks).
 
-Day 2 documents the pink Spotify-connected player, with the supplied screenshot and project link. Its source is in `day-02-player/`.
+## Navigation and content
 
-Player: https://isabel-day-two-pink-player.calmpixie5.chatgpt.site/
+The landing page offers the original floating field and a readable calendar. `?view=calendar` opens the calendar; `?day=29&view=calendar` opens a specific day. Day details include previous/next controls and open projects in the same tab. Every individual day page and the Sound Lab / MSG-video subpages have shared portfolio navigation. Subpages also return to their parent project.
 
-The player requires your own Spotify developer app and sign-in. A GitHub Pages copy needs its exact callback URL registered in that app before connecting. No Spotify tokens or secrets are included.
+All published descriptions and images come from committed files. The portfolio does **not** read browser local storage or IndexedDB. The unused day editor, file-upload interface, import/export controls, and browser backup menu have been removed. Existing browser storage has not been deleted. Individual experiments may still save user preferences or artwork locally as part of their original functionality; no portfolio content depends on that state.
 
-## Day 3 — cymatics
+All 30 entries and preview images have been preserved. The original project files remain accessible. The photo collage now runs as a static canvas page with all 58 quilt thumbnails and full-size photos included in `day-16-photo-collage/public/`. Its original React source is retained in `day-16-photo-collage/app/`; the static version requires no React build.
 
-A minimal black-and-white Chladni-inspired pattern explorer with tone playback, frequency controls, moving particles, and PNG export. Frequency mapping and grain movement are illustrative. Source: `day-03-cymatics/`.
+## Refined Works
 
-Public project: https://day-03-cymatics-iz.calmpixie5.chatgpt.site/ (no ChatGPT login required).
+Six **unselected** slots are intentionally displayed. No project descriptions, refinement claims, or final selections have been invented. The original thirty-day experience remains separate and accessible.
 
-## Day 4 — pomodoro timer
+Edit `refined/projects.json` to fill a slot. Both `refined/index.html` and `refined/project.html?project=selection-01` use the same data and renderer. Each detail page supports the project title, original day, short description, experience/demo, images/videos with captions, changes, original-experiment link, and source-code link. Empty values render clearly labeled placeholders rather than broken links. See `refined/README.md` for the field reference.
 
-The October 26 entry includes Isabel’s descriptions and the timer screenshot. Source and the supplied illustrations are in `day-04-pomodoro/`.
+## Project-specific notes
 
-## Day 5 — to do wheel
+- **Spotify player:** the original demo mix works without Spotify. Live Spotify integration requires the user’s own developer app and an approved callback URL for this GitHub Pages address. No tokens or secrets are committed.
+- **Sound Lab:** the working interface is bundled locally; physical sound experiments need the original speaker setup. The original sound-generation controls are unchanged.
+- **VLSI / NDA:** Day 21 intentionally shows only “VLSI circuit design: consult isabel for more info.” No confidential circuit designs or screenshots are included.
+- **MSG:** interactive ticket landscape in `day-29-knicks/index.html`; screen recording in `day-29-knicks/watch.html` and `video.mp4`. The separate mini MSG print study remains in `day-27-msg/`.
+- **Fish pond:** the preview and latest `.toe` project are included. Running the native project requires TouchDesigner and the original image-asset/webcam setup. No pond video has been added, as requested.
+- Some experiments use web APIs (for example Spotify) or optional Google Fonts. Their original offline/demo behavior is preserved; the main portfolio and handwritten font are served locally.
 
-The October 27 entry includes Isabel’s descriptions, a screenshot, and the original task wheel. Source: `day-05-to-do-wheel/`.
+## Validation
 
-Public project: https://isabel-one-little-thing.calmpixie5.chatgpt.site/
+`node scripts/check-portfolio.cjs` verifies all 30 day records and previews, project routes, static HTML/CSS asset links, shared navigation inclusion, JavaScript syntax, the six Refined Works records, all 58 local photograph pairs, matching content snapshots, and the absence of browser-storage dependencies in the portfolio shell.
 
-## Day 6 — digital bedroom
+`node scripts/check-refined.cjs` exercises the reusable renderer with empty and populated test data, including media, same-origin demos, source/original links, unsafe URL rejection, and unknown project IDs.
 
-The October 28 entry includes Isabel’s descriptions and the published bedroom screenshot. Source and room artwork: `day-06-digital-bedroom/`.
-
-Public project: https://isabel-digital-bedroom.isabel-zulawski.chatgpt.site/
-
-## Day 7 — pixelate
-
-The October 29 entry includes Isabel’s descriptions and a screenshot. Source and bundled sample artwork: `day-07-pixelate/`. Photos are processed in the browser and exported as PNG files.
-
-Project: https://isabel-pixelate.isabel-zulawski.chatgpt.site/
-
-## IC fabrication walkthrough
-
-Source: `day-08-chip-fabrication/`. A visual walkthrough with manual navigation, a black background, and a technical monospace interface. The October 30 entry includes Isabel’s descriptions, a screenshot, and the public project link.
-
-## Day 9 — imagined portraits
-
-The October 31 entry contains two AI-generated portraits based on nonphysical descriptions. Full-size images are in `entries/` and the gallery is in `day-09-imagined-portraits/`. The appearances are invented, not accurate likenesses.
-
-## Day 10 — neural networks
-
-The November 1 entry contains Isabel’s descriptions, the screenshot, and the walkthrough link. Source and numerical gradient checks: `day-10-neural-network/`. Run `node check-math.cjs` from that folder.
-
-## Day 11 — austin scrapbook
-
-A six-spread travel scrapbook of Isabel’s UT Austin trip, with eleven supplied photographs, handwritten captions, page navigation, and a full-size photo viewer. Source and photos: `day-11-austin-scrapbook/`. Open its `index.html` directly or serve the repository locally.
-
-## Day 12 — sick day
-
-The November 3 entry includes Isabel’s descriptions and a screenshot. Source: `day-12-sick-day/`. A complete pixel-art adventure through a rainy NYC neighborhood, with clinic, pharmacy, grocery, home tasks, an entirely fictional email, and a bedtime ending. Open `index.html` to play. All artwork and bitmap lettering are drawn in JavaScript without dependencies or network requests.
-
-## Day 13 — pixel art
-
-A pixel drawing studio with two canvas sizes, palettes, custom colors, pencil, fill, eraser, undo/redo, and transparent PNG export. Source: `day-13-pixel-art/`. Open `index.html` directly to draw; the last drawing saves in the current browser.
-
-## Day 14 — paper practice
-
-The November 5 entry documents a study tool for the X-Codec paper, with six lessons, written recall, two sets of five short-response practice questions, reference answers, and self-assessment rubrics. Source and the supplied paper: `day-14-codec-study/`. Answers stay in the current browser and are not committed.
-
-Public project: https://isabel-codec-study.isabel-zulawski.chatgpt.site/
-
-## Complete portfolio
-
-All 30 days are documented on the main page, with image previews for every entry. Later projects include the shelf cat, photo collage, Sound Lab, personal story, app mockups, MadMapper, microelectronics, workshop, circuit gallery, mini MSG, datamosh, tea experiments, light garden proposal, Knicks ticket landscape, and TouchDesigner fish pond. VLSI coursework contains only a public title; no confidential circuit images are included. Some earlier entries link to their existing hosted applications.
-
-## For assignment review
-
-- GitHub repository: https://github.com/isabelzulawski/30-days-of-isabel
-- Public portfolio: https://isabelzulawski.github.io/30-days-of-isabel/
-- Main portfolio code: `index.html` and `entries.js`; handwriting font and drawings: `fonts/` and `assets/`.
-- Individual project code: the `day-*` directories and `sound-lab/`. Folder names sometimes retain an earlier day number; the dates and assignments in `entries.js` are authoritative.
-- Photo collage source: `day-16-photo-collage/app/`; its live app is linked in that folder’s README.
-- MSG video: `day-29-knicks/watch.html`; interactive visualization: `day-29-knicks/index.html`.
-- TouchDesigner pond project: `day-30-fish-pond/fish-pond.toe` (requires TouchDesigner and the original asset/webcam setup).
-- The VLSI/NDA entry intentionally contains only a public description. Confidential circuit designs are not included.
-
-Some projects are plain HTML/CSS/JavaScript; the photo collage has its own package and run instructions. The repository includes generated artwork and documentation as assets; a static image or video project may not have separate application logic.
+Browser checks additionally cover the day sequence on a 390px mobile viewport, the calendar and day dialogs, original project controls, the collage’s 58 loaded photos, Refined Works listing/detail pages, parent/subpage navigation, and representative desktop layouts. New selections and substantive changes to individual experiments should be tested again before submission.

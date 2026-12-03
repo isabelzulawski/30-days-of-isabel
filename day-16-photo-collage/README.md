@@ -1,7 +1,7 @@
 # Day 16 — photo collage
 
-Live project: https://isabel-photo-mosaic.isabel-zulawski.chatgpt.site/
+The public static page is `index.html`; `viewer.js` contains the canvas drawing, photo arrangement, movement, zoom, and keyboard controls. `quilt.json` lists 58 photographs. Thumbnails and original close-ups are included in `public/quilt/` and `public/full/`.
 
-The original authored React/Next.js source is in `app/`. `app/viewer.js` contains the interactive canvas drawing, photo arrangement, movement, zoom, and keyboard controls. `public/quilt.json` lists the photographs; image URLs point to the existing public project, so the source checkout uses those hosted photos.
+Serve the portfolio root with `python3 -m http.server 8000` and open `/day-16-photo-collage/`. No build or external image hosting is required.
 
-Run with Node 22 or later: `npm install`, then `npm run dev`. This source project runs separately from the static GitHub Pages portfolio.
+The original React/Next.js implementation is retained in `app/`. To run that source separately with Node 22 or later, use `npm install`, then `npm run dev`. Its public asset manifest is also included. The GitHub Pages version uses the same authored viewer with container-relative sizing and pointer coordinates to accommodate the shared portfolio navigation.
